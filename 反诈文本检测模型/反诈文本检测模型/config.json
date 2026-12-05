@@ -1,0 +1,30 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "api_key": "",
+    "cors": true
+  },
+  "models": {
+    "classifier": "models/text_fraud_classifier",
+    "explainer": "models/explainer",
+    "guard": "models/guard"
+  },
+  "detect": {
+    "max_len": 128,
+    "conf_normal": 0.5,
+    "conf_high_risk": 0.9
+  },
+  "explain": {
+    "local": true,
+    "max_new_tokens": 300,
+    "temperature": 0.5,
+    "api_key": "",
+    "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "api_model": "qwen-plus"
+  },
+  "guard": {
+    "enabled": false,
+    "max_new_tokens": 128
+  }
+}

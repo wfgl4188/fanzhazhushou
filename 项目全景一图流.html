@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 智能反诈与家庭守护平台 · 全景架构一图流</title>
+<style>
+  :root{
+    --ink:#1c1c1a; --ink2:#5f5e5a; --ink3:#888780;
+    --line:#e3e1dc; --bg:#ffffff; --bg2:#f7f8fa;
+    --blue:#185FA5; --blue-bg:#E6F1FB; --blue-bg2:#B5D4F4;
+    --purple:#534AB7; --purple-bg:#EEEDFE; --purple-bg2:#CECBF6;
+    --teal:#0F6E56; --teal-bg:#E1F5EE;
+    --amber:#854F0B; --amber-bg:#FAEEDA;
+    --green:#3B6D11; --green-bg:#EAF3DE;
+    --red:#A32D2D; --red-bg:#FCEBEB;
+    --gray:#5F5E5A; --gray-bg:#F1EFE8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+    background:var(--bg2); color:var(--ink); line-height:1.6; padding:24px 16px 48px;
+  }
+  .page{max-width:1160px;margin:0 auto;background:var(--bg);border:1px solid var(--line);
+        border-radius:16px;padding:32px 36px 36px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:24px}
+  h1{font-size:26px;font-weight:600;letter-spacing:.5px}
+  .sub{font-size:14px;color:var(--ink2);margin-top:6px}
+  .meta{font-size:12px;color:var(--ink3);margin-top:10px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+  .stat{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg2)}
+  .stat b{display:block;font-size:28px;font-weight:600;color:var(--blue);line-height:1.2}
+  .stat span{font-size:12px;color:var(--ink2)}
+
+  h2{font-size:16px;font-weight:600;margin:32px 0 14px;padding-left:10px;border-left:4px solid var(--blue)}
+  h2:first-of-type{margin-top:8px}
+
+  .diagram{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  th{background:var(--bg2);font-weight:600;color:var(--ink2);font-size:12px}
+  td code{font-family:Consolas,"Courier New",monospace;font-size:12px;background:var(--bg2);
+          padding:1px 5px;border-radius:4px;color:var(--blue)}
+  .mono{font-family:Consolas,"Courier New",monospace}
+
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .col{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .col.done{background:var(--green-bg);border-color:#c0dd97}
+  .col.warn{background:var(--amber-bg);border-color:#fac775}
+  .col.todo{background:var(--red-bg);border-color:#f7c1c1}
+  .col h3{font-size:13px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+  .col.done .dot{background:var(--green)}
+  .col.warn .dot{background:var(--amber)}
+  .col.todo .dot{background:var(--red)}
+  .col ul{list-style:none;font-size:12.5px}
+  .col li{padding:5px 0 5px 14px;position:relative;color:var(--ink);border-top:1px solid rgba(0,0,0,.05)}
+  .col li:first-child{border-top:none}
+  .col li:before{content:"";position:absolute;left:0;top:13px;width:5px;height:5px;
+                 border-radius:50%;background:currentColor;opacity:.35}
+
+  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--ink2);
+          margin-top:14px;padding:12px 14px;background:var(--bg2);border-radius:8px}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;
+            vertical-align:-3px;margin-right:6px;border:1px solid rgba(0,0,0,.18)}
+
+  footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);
+         font-size:11.5px;color:var(--ink3)}
+
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .cols{grid-template-columns:1fr}
+  }
+  @media print{
+    body{background:#fff;padding:0}
+    .page{border:none;max-width:none}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>AI 智能反诈与家庭守护平台 · 全景架构</h1>
+    <div class="sub">多模态反诈检测 + 家庭守护 + 三端接入：小程序 / Android / 管理后台 / QQ 机器人</div>
+    <div class="meta">工作区 C:\Users\fgl\Desktop\暑期teamwork &nbsp;·&nbsp; 2026-09-18 整理 &nbsp;·&nbsp; 数据来源：源码与配置文件实读</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>7</b><span>顶层模块目录</span></div>
+    <div class="stat"><b>30</b><span>数据库表（init.sql）</span></div>
+    <div class="stat"><b>5</b><span>检测模型（全部在用）</span></div>
+    <div class="stat"><b>7</b><span>服务端口</span></div>
+  </div>
+
+  <h2>一、端到端架构</h2>
+  <svg class="diagram" viewBox="0 0 1100 710" xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="反诈平台端到端架构图">
+    <title>反诈平台端到端架构</title>
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+    <style>
+      .tt{font:500 14px "Microsoft YaHei",sans-serif;fill:#0C447C}
+      .ts{font:400 11.5px "Microsoft YaHei",sans-serif;fill:#185FA5}
+      .lab{font:500 12px "Microsoft YaHei",sans-serif;fill:#5f5e5a}
+      .hd{font:600 14px "Microsoft YaHei",sans-serif;fill:#042C53}
+      .bd{font:400 12px "Microsoft YaHei",sans-serif;fill:#185FA5}
+      .mt{font:500 12.5px "Microsoft YaHei",sans-serif;fill:#26215C}
+      .ms{font:400 11px "Microsoft YaHei",sans-serif;fill:#534AB7}
+      .gt{font:600 14px "Microsoft YaHei",sans-serif;fill:#854F0B}
+      .gs{font:400 11.5px "Microsoft YaHei",sans-serif;fill:#854F0B}
+      .dt{font:600 14px "Microsoft YaHei",sans-serif;fill:#085041}
+      .ds{font:400 11.5px "Microsoft YaHei",sans-serif;fill:#0F6E56}
+      .zt{font:500 12px "Microsoft YaHei",sans-serif;fill:#2C2C2A}
+      .zs{font:400 10.5px "Microsoft YaHei",sans-serif;fill:#5F5E5A}
+    </style>
+
+    <text class="lab" x="40" y="44">接入层</text>
+
+    <g>
+      <rect x="40" y="60" width="190" height="76" rx="9" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+      <text class="tt" x="135" y="88" text-anchor="middle">微信小程序</text>
+      <text class="ts" x="135" y="110" text-anchor="middle">uni-app · Vue3 · 12 页</text>
+      <text class="ts" x="135" y="126" text-anchor="middle">适老化 / 三角色</text>
+    </g>
+    <g>
+      <rect x="245" y="60" width="190" height="76" rx="9" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+      <text class="tt" x="340" y="88" text-anchor="middle">Android App</text>
+      <text class="ts" x="340" y="110" text-anchor="middle">Kotlin · Room · Retrofit</text>
+      <text class="ts" x="340" y="126" text-anchor="middle">短信 + 微信无障碍采集</text>
+    </g>
+    <g>
+      <rect x="450" y="60" width="190" height="76" rx="9" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+      <text class="tt" x="545" y="88" text-anchor="middle">APK 采集端</text>
+      <text class="ts" x="545" y="110" text-anchor="middle">短信 / 微信文本上报</text>
+      <text class="ts" x="545" y="126" text-anchor="middle">/api/fraud/message/check</text>
+    </g>
+    <g>
+      <rect x="655" y="60" width="190" height="76" rx="9" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+      <text class="tt" x="750" y="88" text-anchor="middle">管理后台 Web</text>
+      <text class="ts" x="750" y="110" text-anchor="middle">Vue3 + TS + ElementPlus</text>
+      <text class="ts" x="750" y="126" text-anchor="middle">28 页 · 默认 5173</text>
+    </g>
+    <g>
+      <rect x="860" y="60" width="190" height="76" rx="9" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+      <text class="tt" x="955" y="88" text-anchor="middle">QQ 机器人</text>
+      <text class="ts" x="955" y="110" text-anchor="middle">NapCat · OneBot 11</text>
+      <text class="ts" x="955" y="126" text-anchor="middle">群 / 私聊 · WebUI 6099</text>
+    </g>
+
+    <path d="M135 136 L135 296" fill="none" stroke="#185FA5" stroke-width="1.4" marker-end="url(#ar)"/>
+    <path d="M340 136 L340 296" fill="none" stroke="#185FA5" stroke-width="1.4" marker-end="url(#ar)"/>
+    <path d="M545 136 L545 296" fill="none" stroke="#185FA5" stroke-width="1.4" marker-end="url(#ar)"/>
+    <path d="M750 136 L750 296" fill="none" stroke="#185FA5" stroke-width="1.4" marker-end="url(#ar)"/>
+    <path d="M955 136 L955 186" fill="none" stroke="#854F0B" stroke-width="1.4" marker-end="url(#ar)"/>
+
+    <text class="lab" x="855" y="180">采集网关（仅 QQ 支路）</text>
+    <g>
+      <rect x="855" y="190" width="200" height="70" rx="9" fill="#FAEEDA" stroke="#BA7517" stroke-width="1"/>
+      <text class="gt" x="955" y="214" text-anchor="middle">qq_gateway :3001</text>
+      <text class="gs" x="955" y="234" text-anchor="middle">33 关键词 / 4 正则</text>
+      <text class="gs" x="955" y="250" text-anchor="middle">白名单 + 频控 60s×5</text>
+    </g>
+    <path d="M955 260 L955 296" fill="none" stroke="#854F0B" stroke-width="1.4" marker-end="url(#ar)"/>
+
+    <text class="lab" x="40" y="288">服务层</text>
+    <g>
+      <rect x="40" y="300" width="1010" height="140" rx="11" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>
+      <text class="hd" x="60" y="324">Backend · FastAPI :8001</text>
+      <text class="bd" x="200" y="324">SQLAlchemy 2.0 · JWT · MySQL 8 · Redis（默认关闭）</text>
+      <text class="bd" x="60" y="350">小程序端 v1　　认证 · 用户 · 内容 · 学习 · 检测 · 守护 · 聊天</text>
+      <text class="bd" x="60" y="372">管理端 admin　仪表盘 · 用户 · 风险 · 预警 · 内容 · AI · 统计 · 设置</text>
+      <text class="bd" x="60" y="394">AI 入口　　　/api/ai/detect　　　采集入口　/api/fraud/message/check</text>
+      <text class="bd" x="60" y="416">services　　AI Provider · 监护人告警 alarm · 通知 notify · 配额 quota</text>
+    </g>
+
+    <path d="M190 440 L190 486" fill="none" stroke="#534AB7" stroke-width="1.4" marker-end="url(#ar)"/>
+    <path d="M65 440 L65 616" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#ar)"/>
+
+    <text class="lab" x="40" y="478">推理层</text>
+    <g>
+      <rect x="90" y="490" width="200" height="90" rx="9" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+      <text class="mt" x="190" y="518" text-anchor="middle" style="font-size:14px;font-weight:600;fill:#3C3489">AI 网关 :8100</text>
+      <text class="ms" x="190" y="540" text-anchor="middle">按 input_type 分发</text>
+      <text class="ms" x="190" y="558" text-anchor="middle">统一返回风险等级 / 分数</text>
+      <text class="ms" x="190" y="574" text-anchor="middle">类别 / 分析 / 建议</text>
+    </g>
+    <path d="M290 535 L306 535" fill="none" stroke="#534AB7" stroke-width="1.4" marker-end="url(#ar)"/>
+
+    <g>
+      <rect x="310" y="490" width="118" height="90" rx="8" fill="#CECBF6" stroke="#7F77DD" stroke-width="1"/>
+      <text class="mt" x="369" y="514" text-anchor="middle">文本</text>
+      <text class="ms" x="369" y="532" text-anchor="middle">MacBERT</text>
+      <text class="ms" x="369" y="550" text-anchor="middle">10 类诈骗</text>
+      <text class="ms" x="369" y="568" text-anchor="middle">+ 规则融合</text>
+    </g>
+    <g>
+      <rect x="438" y="490" width="118" height="90" rx="8" fill="#CECBF6" stroke="#7F77DD" stroke-width="1"/>
+      <text class="mt" x="497" y="514" text-anchor="middle">语音</text>
+      <text class="ms" x="497" y="532" text-anchor="middle">AASIST</text>
+      <text class="ms" x="497" y="550" text-anchor="middle">AI 合成音</text>
+      <text class="ms" x="497" y="568" text-anchor="middle">对抗训练权重</text>
+    </g>
+    <g>
+      <rect x="566" y="490" width="118" height="90" rx="8" fill="#CECBF6" stroke="#7F77DD" stroke-width="1"/>
+      <text class="mt" x="625" y="514" text-anchor="middle">图片 3.0</text>
+      <text class="ms" x="625" y="532" text-anchor="middle">EfficientNet</text>
+      <text class="ms" x="625" y="550" text-anchor="middle">4-seed 集成</text>
+      <text class="ms" x="625" y="568" text-anchor="middle">AI 生成图</text>
+    </g>
+    <g>
+      <rect x="694" y="490" width="118" height="90" rx="8" fill="#CECBF6" stroke="#7F77DD" stroke-width="1"/>
+      <text class="mt" x="753" y="514" text-anchor="middle">篡改 T3</text>
+      <text class="ms" x="753" y="532" text-anchor="middle">TruFor</text>
+      <text class="ms" x="753" y="550" text-anchor="middle">+ PaddleOCR</text>
+      <text class="ms" x="753" y="568" text-anchor="middle">像素级定位</text>
+    </g>
+    <g>
+      <rect x="822" y="490" width="118" height="90" rx="8" fill="#CECBF6" stroke="#7F77DD" stroke-width="1"/>
+      <text class="mt" x="881" y="514" text-anchor="middle">视频 T5</text>
+      <text class="ms" x="881" y="532" text-anchor="middle">EfficientNet</text>
+      <text class="ms" x="881" y="550" text-anchor="middle">B0 · 抽帧</text>
+      <text class="ms" x="881" y="568" text-anchor="middle">当前在用</text>
+    </g>
+
+    <text class="lab" x="40" y="608">数据层</text>
+    <g>
+      <rect x="40" y="620" width="1010" height="70" rx="11" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+      <text class="dt" x="60" y="646">MySQL 8.0 · anti_fraud · 30 张表</text>
+      <text class="ds" x="330" y="646">用户 / 管理员 · 检测记录 det_ · AI 任务 ai_ · 内容 cms_ / 学习 learn_</text>
+      <text class="ds" x="330" y="666">采集 fraud_ · 守护 guardian_ · 风险 risk_ · 配置 sys_</text>
+      <text class="ds" x="880" y="646">Redis 可选</text>
+      <text class="ds" x="880" y="666">默认关闭</text>
+    </g>
+  </svg>
+
+  <div class="legend">
+    <span><i style="background:#E6F1FB"></i>接入端</span>
+    <span><i style="background:#FAEEDA"></i>采集网关</span>
+    <span><i style="background:#B5D4F4"></i>后端服务</span>
+    <span><i style="background:#EEEDFE"></i>AI 网关</span>
+    <span><i style="background:#CECBF6"></i>在用模型</span>
+    <span><i style="background:#E1F5EE"></i>数据层</span>
+  </div>
+
+  <h2>二、端口与启动方式速查</h2>
+  <table>
+    <thead><tr><th style="width:80px">端口</th><th style="width:210px">服务</th><th>启动方式</th><th style="width:110px">必要性</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">3306</td><td>MySQL 8.0</td><td><code>start_backend.ps1</code> 自动检测并拉起 MySQL80 服务</td><td>必需</td></tr>
+      <tr><td class="mono">8001</td><td>后端 FastAPI</td><td><code>_run_backend.bat</code> → <code>uvicorn app.main:app --port 8001</code></td><td>必需</td></tr>
+      <tr><td class="mono">8100</td><td>AI 模型网关</td><td><code>_run_gateway.bat</code> → <code>local_ai_gateway/gateway.py</code>（依赖 Marvis python311 与 C:\localai\.venv）</td><td>必需</td></tr>
+      <tr><td class="mono">5173</td><td>管理后台 Web</td><td><code>_run_web.bat</code> → <code>npm run dev</code></td><td>按需</td></tr>
+      <tr><td class="mono">6099</td><td>NapCat WebUI</td><td><code>05-启动NapCat并打开登录页.bat</code>（注入 QQNT，扫码登录）</td><td>QQ 采集时</td></tr>
+      <tr><td class="mono">3001</td><td>NapCat OneBot WS</td><td>NapCat「网络配置」新增 WebSocket 客户端，URL 指向 <code>ws://127.0.0.1:3001</code></td><td>QQ 采集时</td></tr>
+      <tr><td class="mono">8000</td><td>文本 / 语音模型自带服务</td><td>模型包内 <code>start.bat</code> / <code>serve_api.py</code></td><td>冗余（网关改为直接 import）</td></tr>
+    </tbody>
+  </table>
+
+  <h2>三、完成度盘点</h2>
+  <div class="cols">
+    <div class="col done">
+      <h3><span class="dot"></span>已打通</h3>
+      <ul>
+        <li>后端 CRUD + JWT 认证 + 四级管理员角色权限</li>
+        <li>AI 网关 → 5 个模型端到端，统一返回结构</li>
+        <li>QQ 采集 → 预筛 → 检测 → 落库 → 回群预警（日志已验证）</li>
+        <li>视频深伪链路：MesoNet 已移除，网关切至 T5（<code>LOCAL_VIDEO_BACKEND=t5</code>）</li>
+        <li>30 张表建库脚本 <code>migrations/init.sql</code></li>
+        <li>小程序 12 页 / 管理后台 28 页 UI（含适老化）</li>
+        <li>Android 端短信 + 微信无障碍采集上报</li>
+      </ul>
+    </div>
+    <div class="col warn">
+      <h3><span class="dot"></span>半成品</h3>
+      <ul>
+        <li>管理后台前端全量 mock，<code>request.ts</code> 未启用，登录不校验</li>
+        <li>Android 端只上报，无检测结果回看</li>
+        <li>文本模型 explainer / guard 未打包，走模板解释</li>
+        <li>Redis 默认关闭；JWT 密钥仍是 change-me-in-production</li>
+        <li>环境绑死本机绝对路径（Marvis、localai、用户目录）</li>
+      </ul>
+    </div>
+    <div class="col todo">
+      <h3><span class="dot"></span>待处理</h3>
+      <ul>
+        <li>T5 训练集仅 4 张源图同源增强，泛化能力存疑（对全黑图给出 98.8% 伪造置信度）</li>
+        <li><code>init.sql</code> 的 fraud_messages ENUM 缺 'qq'（ORM 已有）——重建库必报错</li>
+        <li>guardian 通道 <code>[guardian_bindings]</code> 为空，监护人告警未接线</li>
+        <li>文件上传端点缺失，检测仅支持 mediaUrl 字符串</li>
+        <li><code>05</code> 脚本提示的 <code>03-启动bot.bat</code> 不存在，启动指引断链</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>四、目录地图</h2>
+  <table>
+    <thead><tr><th style="width:290px">目录</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><code>fanzhazhushou-main/fanzhazhushou-main/</code></td><td><b>主工程</b>：反诈助手小程序（uni-app）+ 反诈助手后台（Vue3）+ backend（FastAPI）+ QQ 采集网关</td></tr>
+      <tr><td><code>反诈文本检测模型/</code></td><td>MacBERT 微调 10 类诈骗分类器，规则层 → 模型 → 风险融合 → 模板解释，自带 FastAPI 服务</td></tr>
+      <tr><td><code>鉴别语音模型/</code></td><td>AASIST 简化版（0.88M），AI 合成语音二分类，默认加载 FGSM 对抗训练权重</td></tr>
+      <tr><td><code>图片识别模型3.0/</code></td><td>4-seed EfficientNet-B0 蒸馏集成，识别 AI 生成图</td></tr>
+      <tr><td><code>图片篡改检测模型T3/</code></td><td>TruFor 像素级篡改定位 + PaddleOCR 字段融合，用于证件 / 截图伪造识别</td></tr>
+      <tr><td><code>视频深伪检测模型T5/</code></td><td>EfficientNet-B0 视频真伪分类，权重 <code>weights/best_epoch_9.pth</code>。<b>当前视频链路在用</b>；训练集仅 4 张源图增强，泛化能力需用真实数据复评</td></tr>
+      <tr><td><code>fanzha-app/</code></td><td>原生 Android 采集端（Kotlin / Gradle kts），短信广播 + 微信无障碍服务 + 上传服务</td></tr>
+      <tr><td><code>根目录 *.bat / *.ps1</code></td><td>一键启动脚本：后端 8001、网关 8100、后台 5173、小程序编译、NapCat 注入</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    本图依据工作区源码、配置文件与运行日志实读整理，未做推测性补充。表数量取自 <code>migrations/init.sql</code> 的 CREATE TABLE 计数；
+    模型接入情况以 <code>local_ai_gateway/gateway.py</code> 的 input_type 分发逻辑为准；
+    QQ 链路完成状态以 <code>backend/logs/qq_gateway.err.log</code> 实际运行记录为准。
+  </footer>
+
+</div>
+</body>
+</html>

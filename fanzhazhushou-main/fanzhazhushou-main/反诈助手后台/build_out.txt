@@ -1,0 +1,96 @@
+[36mvite v8.2.1 [32mbuilding client environment for production...[36m[39m
+[2Ktransforming...✓ 2347 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                         1.05 kB │ gzip:   0.48 kB
+dist/assets/NotFoundView-B95eGP_E.css                   0.65 kB │ gzip:   0.32 kB
+dist/assets/StatsAiView-E8agEKIO.css                    0.90 kB │ gzip:   0.35 kB
+dist/assets/StatsRisksView-Cdqnvua1.css                 0.90 kB │ gzip:   0.35 kB
+dist/assets/StatsUsersView-BXMqgadJ.css                 0.90 kB │ gzip:   0.35 kB
+dist/assets/SettingsAdminsView--PVYw_98.css             1.00 kB │ gzip:   0.41 kB
+dist/assets/AiEvaluationView-BwdwimO4.css               1.14 kB │ gzip:   0.38 kB
+dist/assets/StatsLearningView-CYkz2GFX.css              1.18 kB │ gzip:   0.38 kB
+dist/assets/UserProfilesView-CtIHWfrK.css               1.39 kB │ gzip:   0.48 kB
+dist/assets/SettingsNotificationsView-CKBpm-mn.css      1.63 kB │ gzip:   0.49 kB
+dist/assets/ContentQuizView-44ZPzj9_.css                1.67 kB │ gzip:   0.50 kB
+dist/assets/SettingsPermissionsView-Cyqiay2w.css        1.83 kB │ gzip:   0.59 kB
+dist/assets/SettingsView-CkgEzuwG.css                   2.01 kB │ gzip:   0.62 kB
+dist/assets/GuardianManageView-Bk7ILrPg.css             2.04 kB │ gzip:   0.58 kB
+dist/assets/AiDetectionsView-DjQx1Uf7.css               2.35 kB │ gzip:   0.66 kB
+dist/assets/RiskDetectionsView-CVgA5MfV.css             2.39 kB │ gzip:   0.66 kB
+dist/assets/ForgotPasswordView-BDEVY6rE.css             2.46 kB │ gzip:   0.82 kB
+dist/assets/UserTagsView-BwKf8Un2.css                   2.53 kB │ gzip:   0.69 kB
+dist/assets/RegisterView-DjqQRvCA.css                   2.57 kB │ gzip:   0.85 kB
+dist/assets/RiskReportsView-BRkwiTN6.css                2.70 kB │ gzip:   0.75 kB
+dist/assets/AiRagView-BXmVkVit.css                      3.08 kB │ gzip:   0.81 kB
+dist/assets/AiPromptsView-BGksOKys.css                  3.26 kB │ gzip:   0.86 kB
+dist/assets/ContentCasesView-D3N5Iby5.css               3.27 kB │ gzip:   0.89 kB
+dist/assets/AiModelsView-Dc2lfv6w.css                   3.32 kB │ gzip:   0.87 kB
+dist/assets/AiChatsView-mKC74a6-.css                    3.51 kB │ gzip:   0.91 kB
+dist/assets/RiskRulesView-BuSb5eTU.css                  3.61 kB │ gzip:   0.92 kB
+dist/assets/ContentNewsView-Da2PpNaq.css                3.61 kB │ gzip:   0.90 kB
+dist/assets/LoginView-CrpojovJ.css                      3.94 kB │ gzip:   1.13 kB
+dist/assets/DefaultLayout-GKI1J4At.css                  6.54 kB │ gzip:   1.41 kB
+dist/assets/UsersView-DEVHSFBj.css                      6.78 kB │ gzip:   1.48 kB
+dist/assets/ContentCoursesView-DO1A_aMV.css             7.23 kB │ gzip:   1.39 kB
+dist/assets/RiskDetailView-Cx5Wqc-N.css                 7.23 kB │ gzip:   1.62 kB
+dist/assets/DashboardView-BJV8HrHN.css                  7.50 kB │ gzip:   1.57 kB
+dist/assets/index-Cd8Qf9xN.css                        359.02 kB │ gzip:  48.47 kB
+dist/assets/_plugin-vue_export-helper-BDNMzG2s.js       0.08 kB │ gzip:   0.09 kB
+dist/assets/auth-CeuQBz-Z.js                            0.16 kB │ gzip:   0.13 kB
+dist/assets/users-ByS4wR21.js                           0.50 kB │ gzip:   0.26 kB
+dist/assets/NotFoundView-VT8j5b3X.js                    0.63 kB │ gzip:   0.48 kB
+dist/assets/content-CNet2srh.js                         0.64 kB │ gzip:   0.24 kB
+dist/assets/rolldown-runtime-hePW80VL.js                0.71 kB │ gzip:   0.42 kB
+dist/assets/settings-D6lDiC0_.js                        0.74 kB │ gzip:   0.30 kB
+dist/assets/ai-Lum68TXH.js                              0.76 kB │ gzip:   0.28 kB
+dist/assets/useApi-CROJJdhE-DQblKyPI.js                 0.83 kB │ gzip:   0.45 kB
+dist/assets/risk-D0vipHGh.js                            0.94 kB │ gzip:   0.39 kB
+dist/assets/user-D8GwLzM3.js                            1.00 kB │ gzip:   0.56 kB
+dist/assets/analysis-BLb_Air2.js                        1.13 kB │ gzip:   0.33 kB
+dist/assets/SettingsPermissionsView-R7GJJNR5.js         2.39 kB │ gzip:   1.23 kB
+dist/assets/ForgotPasswordView-CPkhgSrg.js              3.19 kB │ gzip:   1.55 kB
+dist/assets/RegisterView-CSaTCsWY.js                    3.48 kB │ gzip:   1.71 kB
+dist/assets/SettingsNotificationsView-CU4_zBi1.js       4.26 kB │ gzip:   1.97 kB
+dist/assets/StatsUsersView-C5fkMX-y.js                  4.39 kB │ gzip:   1.91 kB
+dist/assets/LoginView-Bh5cLhIP.js                       4.54 kB │ gzip:   2.03 kB
+dist/assets/StatsAiView-COqF9Pd9.js                     4.88 kB │ gzip:   2.06 kB
+dist/assets/SettingsView-CMQ_a7CD.js                    5.03 kB │ gzip:   2.08 kB
+dist/assets/StatsRisksView-CaNgqANc.js                  5.47 kB │ gzip:   2.23 kB
+dist/assets/StatsLearningView-BBxNeG3y.js               5.64 kB │ gzip:   2.25 kB
+dist/assets/pinia-9vm9_MyQ.js                           5.89 kB │ gzip:   2.79 kB
+dist/assets/GuardianManageView-Cd17VONn.js              6.15 kB │ gzip:   2.47 kB
+dist/assets/UserProfilesView-BCiA7xLw.js                6.58 kB │ gzip:   2.52 kB
+dist/assets/SettingsAdminsView-DF5cLlqC.js              6.91 kB │ gzip:   2.73 kB
+dist/assets/AiEvaluationView-C4b5Ub0m.js                7.03 kB │ gzip:   2.69 kB
+dist/assets/DefaultLayout-B3BcG-sk.js                   7.08 kB │ gzip:   2.82 kB
+dist/assets/AiModelsView-Bx9cRT8I.js                    7.42 kB │ gzip:   2.93 kB
+dist/assets/ContentQuizView-U0IdZOtk.js                 7.55 kB │ gzip:   3.02 kB
+dist/assets/RiskReportsView-CTEaIgeh.js                 8.04 kB │ gzip:   3.08 kB
+dist/assets/RiskDetectionsView-BYqZioPd.js              8.34 kB │ gzip:   3.37 kB
+dist/assets/UserTagsView-Dkq0Ewfs.js                    8.90 kB │ gzip:   3.47 kB
+dist/assets/RiskRulesView-DGmjQyFg.js                   9.51 kB │ gzip:   3.39 kB
+dist/assets/DashboardView-BUeeroWZ.js                   9.67 kB │ gzip:   3.94 kB
+dist/assets/AiRagView-BnvXWzjD.js                      10.87 kB │ gzip:   3.36 kB
+dist/assets/AiDetectionsView-B7Ic5Lzk.js               11.26 kB │ gzip:   3.42 kB
+dist/assets/AiChatsView-Ca2GnDCg.js                    11.29 kB │ gzip:   3.88 kB
+dist/assets/RiskDetailView-B-GJ5UML.js                 11.77 kB │ gzip:   4.02 kB
+dist/assets/ContentNewsView-Bbc_ACXC.js                11.81 kB │ gzip:   4.20 kB
+dist/assets/AiPromptsView-B9g_w73K.js                  12.52 kB │ gzip:   4.45 kB
+dist/assets/UsersView-CnNoGwbY.js                      15.10 kB │ gzip:   5.30 kB
+dist/assets/ContentCasesView-efI5V-YR.js               15.16 kB │ gzip:   5.00 kB
+dist/assets/ContentCoursesView-Cl-soqYL.js             18.99 kB │ gzip:   6.09 kB
+dist/assets/dist-D0kjYkg1.js                           42.23 kB │ gzip:  13.36 kB
+dist/assets/message-l48TCFHy.js                        47.79 kB │ gzip:  18.67 kB
+dist/assets/request-XfGAyqpm.js                        47.95 kB │ gzip:  18.15 kB
+dist/assets/message-box-CRvC4XCZ.js                    60.31 kB │ gzip:  21.13 kB
+dist/assets/runtime-core.esm-bundler-CyhnwFuZ.js       64.74 kB │ gzip:  25.42 kB
+dist/assets/index-CdDT5ZXM.js                         800.03 kB │ gzip: 255.12 kB
+dist/assets/echarts-DP0XGskd.js                     1,117.49 kB │ gzip: 370.80 kB
+
+[32m✓ built in 766ms[39m
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m

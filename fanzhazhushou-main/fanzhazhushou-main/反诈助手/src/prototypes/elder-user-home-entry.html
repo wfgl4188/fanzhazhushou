@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI智能反诈助手 - 老年用户首页适老化视觉稿</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --warm-bg: #fbf8f2;
+      --card: #ffffff;
+      --card-soft: #fbfcfe;
+      --ink: #162436;
+      --text: #304257;
+      --muted: #68798a;
+      --quiet: #8d9baa;
+      --line: rgba(42, 69, 96, 0.11);
+      --brand: #2868d8;
+      --brand-dark: #174a9e;
+      --brand-soft: #edf4ff;
+      --safe: #22a56f;
+      --safe-soft: #edf9f3;
+      --warn: #d99022;
+      --warn-soft: #fff6e8;
+      --risk: #d94e4e;
+      --risk-soft: #fff0f0;
+      --ai: #7a5af8;
+      --ai-soft: #f0edff;
+      --shadow: 0 18px 42px rgba(34, 61, 91, 0.10);
+      --shadow-soft: 0 10px 26px rgba(34, 61, 91, 0.07);
+      --r-xl: 30px;
+      --r-lg: 24px;
+      --r-md: 18px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 12% -8%, rgba(40, 104, 216, 0.13), transparent 34%),
+        radial-gradient(circle at 90% 8%, rgba(34, 165, 111, 0.10), transparent 30%),
+        linear-gradient(180deg, #fbfcfe 0%, #f6f8fb 54%, #fbf8f2 100%);
+    }
+
+    .preview-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .phone {
+      position: relative;
+      width: min(430px, 100vw);
+      height: min(920px, 100vh);
+      overflow: hidden;
+      border-radius: 42px;
+      background: var(--bg);
+      border: 1px solid rgba(255,255,255,0.88);
+      box-shadow: 0 30px 90px rgba(24, 47, 74, 0.22);
+    }
+
+    .app {
+      height: 100%;
+      overflow-y: auto;
+      padding: 20px 18px 112px;
+      scrollbar-width: none;
+    }
+
+    .app::-webkit-scrollbar { display: none; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 4px 2px 16px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      flex: 0 0 auto;
+      border-radius: 19px;
+      display: grid;
+      place-items: center;
+      color: var(--brand);
+      background: #ffffff;
+      border: 1px solid rgba(40, 104, 216, 0.14);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hello {
+      display: block;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .name {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink);
+      font-size: 22px;
+      line-height: 1.12;
+      font-weight: 930;
+      letter-spacing: -0.035em;
+    }
+
+    .notify {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border: 0;
+      border-radius: 19px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background: #ffffff;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .notify::after {
+      content: "";
+      position: absolute;
+      right: 12px;
+      top: 11px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--warn);
+      border: 2px solid #fff;
+    }
+
+    .hero-ai {
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 92% 10%, rgba(40, 104, 216, 0.11), transparent 32%),
+        linear-gradient(145deg, #ffffff 0%, #fbfdff 58%, #f8fbf6 100%);
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-ai::before {
+      content: "";
+      position: absolute;
+      right: -42px;
+      bottom: -52px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: rgba(34, 165, 111, 0.08);
+    }
+
+    .hero-ai::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 28px;
+      width: 6px;
+      height: 92px;
+      border-radius: 0 999px 999px 0;
+      background: var(--brand);
+    }
+
+    .ai-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      color: var(--safe);
+      background: var(--safe-soft);
+      font-size: 14px;
+      font-weight: 880;
+    }
+
+    .ai-kicker i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--safe);
+      box-shadow: 0 0 0 6px rgba(34, 165, 111, 0.12);
+    }
+
+    .hero-title {
+      position: relative;
+      display: block;
+      margin-top: 17px;
+      max-width: 330px;
+      color: var(--ink);
+      font-size: 32px;
+      line-height: 1.12;
+      font-weight: 950;
+      letter-spacing: -0.045em;
+    }
+
+    .hero-desc {
+      position: relative;
+      display: block;
+      margin-top: 12px;
+      max-width: 328px;
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.58;
+      font-weight: 640;
+    }
+
+    .ask-panel {
+      position: relative;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 28px;
+      background: #f5f8fc;
+      border: 1px solid rgba(40, 104, 216, 0.08);
+    }
+
+    .voice-button {
+      width: 100%;
+      min-height: 96px;
+      border: 0;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: #ffffff;
+      background: var(--brand);
+      box-shadow: 0 20px 38px rgba(40, 104, 216, 0.26);
+    }
+
+    .mic-circle {
+      width: 58px;
+      height: 58px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 0 0 9px rgba(255,255,255,0.08);
+    }
+
+    .voice-copy {
+      text-align: left;
+    }
+
+    .voice-copy b,
+    .voice-copy span { display: block; }
+    .voice-copy b { font-size: 26px; line-height: 1.1; font-weight: 950; }
+    .voice-copy span { margin-top: 7px; color: rgba(255,255,255,0.82); font-size: 17px; font-weight: 760; }
+
+    .voice-help {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.35;
+      font-weight: 720;
+      text-align: center;
+    }
+
+    .question-chips {
+      display: flex;
+      gap: 9px;
+      margin-top: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .question-chips::-webkit-scrollbar { display: none; }
+
+    .question-chip {
+      flex: 0 0 auto;
+      min-height: 52px;
+      padding: 0 16px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      font-size: 17px;
+      font-weight: 820;
+    }
+
+    .section { margin-top: 18px; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 0 2px 12px;
+    }
+
+    .section-title {
+      display: block;
+      color: var(--ink);
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 940;
+      letter-spacing: -0.035em;
+    }
+
+    .section-subtitle {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 680;
+    }
+
+    .section-link {
+      flex: 0 0 auto;
+      color: var(--brand);
+      font-size: 15px;
+      font-weight: 880;
+      text-decoration: none;
+    }
+
+    .detect-card {
+      padding: 16px;
+      border-radius: var(--r-xl);
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.88);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .detect-intro {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .scan-icon {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      flex: 0 0 auto;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .scan-icon::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 29px;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(40, 104, 216, 0.56);
+    }
+
+    .detect-intro b,
+    .detect-intro span { display: block; }
+    .detect-intro b { color: var(--ink); font-size: 20px; line-height: 1.25; font-weight: 930; }
+    .detect-intro span { margin-top: 6px; color: var(--muted); font-size: 15px; line-height: 1.42; }
+
+    .detect-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-top: 15px;
+    }
+
+    .detect-action {
+      min-height: 94px;
+      padding: 14px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+    }
+
+    .detect-action.primary {
+      grid-column: span 2;
+      min-height: 112px;
+      background: linear-gradient(135deg, #f8fbff, #ffffff);
+      border-color: rgba(40, 104, 216, 0.16);
+    }
+
+    .action-icon {
+      width: 50px;
+      height: 50px;
+      flex: 0 0 auto;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+    }
+
+    .action-icon.image { color: var(--brand); background: var(--brand-soft); }
+    .action-icon.text { color: var(--safe); background: var(--safe-soft); }
+    .action-icon.audio { color: var(--warn); background: var(--warn-soft); }
+    .action-icon.video { color: var(--ai); background: var(--ai-soft); }
+
+    .action-copy { flex: 1; min-width: 0; }
+    .action-copy b { display: block; color: var(--ink); font-size: 21px; line-height: 1.16; font-weight: 940; }
+    .action-copy span { display: block; margin-top: 7px; color: var(--muted); font-size: 15px; line-height: 1.35; }
+
+    .arrow {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      background: var(--brand);
+    }
+
+    .notice-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 13px;
+      padding: 16px;
+      border-radius: var(--r-lg);
+      background: #ffffff;
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .notice-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      color: var(--warn);
+      background: var(--warn-soft);
+    }
+
+    .notice-copy b { display: block; color: var(--ink); font-size: 20px; line-height: 1.25; font-weight: 930; }
+    .notice-copy span { display: block; margin-top: 7px; color: var(--text); font-size: 16px; line-height: 1.45; }
+
+    .notice-button {
+      grid-column: 1 / -1;
+      min-height: 58px;
+      border: 0;
+      border-radius: 22px;
+      color: var(--brand);
+      background: var(--brand-soft);
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .learn-entry {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 17px;
+      border-radius: var(--r-xl);
+      background:
+        radial-gradient(circle at 96% 0%, rgba(34, 165, 111, 0.12), transparent 34%),
+        linear-gradient(135deg, #fffdf8, #ffffff 58%, #f4faf6);
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .learn-kicker {
+      display: inline-flex;
+      width: fit-content;
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: #93620f;
+      background: var(--warn-soft);
+      font-size: 14px;
+      font-weight: 880;
+    }
+
+    .learn-title {
+      display: block;
+      margin-top: 11px;
+      color: var(--ink);
+      font-size: 21px;
+      line-height: 1.32;
+      font-weight: 930;
+      letter-spacing: -0.025em;
+    }
+
+    .learn-desc {
+      display: block;
+      margin-top: 8px;
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .learn-visual {
+      width: 78px;
+      height: 104px;
+      flex: 0 0 auto;
+      border-radius: 26px;
+      display: grid;
+      place-items: center;
+      color: var(--safe);
+      background: var(--safe-soft);
+      border: 1px solid rgba(34, 165, 111, 0.12);
+    }
+
+    .bottom-nav {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: calc(12px + var(--safe-bottom));
+      z-index: 5;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 9px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.94);
+      border: 1px solid rgba(255,255,255,0.96);
+      box-shadow: 0 18px 46px rgba(35,68,104,0.16);
+      backdrop-filter: blur(20px);
+    }
+
+    .nav-item {
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 21px;
+      color: #6f7e8c;
+      font-size: 13px;
+      font-weight: 850;
+    }
+
+    .nav-item.active {
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .nav-icon {
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    button { font: inherit; }
+
+    button:active,
+    .detect-action:active,
+    .learn-entry:active,
+    .question-chip:active {
+      transform: scale(0.985);
+    }
+
+    @media (max-width: 520px) {
+      .preview-shell { display: block; padding: 0; }
+      .phone { width: 100vw; height: 100vh; border: 0; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="preview-shell">
+    <section class="phone" aria-label="AI智能反诈助手老年用户首页适老版">
+      <div class="app">
+        <header class="topbar">
+          <div class="brand-block">
+            <div class="logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l7 4v6c0 4.2-2.9 6.8-7 8-4.1-1.2-7-3.8-7-8V7l7-4z"/><path d="M9 12l2 2 4-5"/></svg>
+            </div>
+            <div>
+              <span class="hello">遇到可疑内容，先问我</span>
+              <span class="name">AI智能反诈助手</span>
+            </div>
+          </div>
+          <button class="notify" aria-label="安全提醒">
+            <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 7h18s-3 0-3-7"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          </button>
+        </header>
+
+        <section class="hero-ai" aria-label="AI反诈助手入口">
+          <span class="ai-kicker"><i></i> 反诈 AI 在线</span>
+          <span class="hero-title">不知道怎么办？告诉我，我帮你判断。</span>
+          <span class="hero-desc">可疑短信、陌生电话、二维码、转账要求，都可以直接说给我听。</span>
+
+          <div class="ask-panel">
+            <button class="voice-button" aria-label="按住说话，告诉我发生了什么">
+              <span class="mic-circle"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0"/><path d="M12 18v3"/></svg></span>
+              <span class="voice-copy"><b>按住说话</b><span>告诉我发生了什么</span></span>
+            </button>
+            <span class="voice-help">不用打字，说完松手，我来帮你判断。</span>
+            <div class="question-chips">
+              <span class="question-chip">能不能转账？</span>
+              <span class="question-chip">这个链接安全吗？</span>
+              <span class="question-chip">这个电话可信吗？</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-label="快速检测入口">
+          <div class="section-head">
+            <div>
+              <span class="section-title">快速检测</span>
+              <span class="section-subtitle">不会判断时，先让 AI 帮你看</span>
+            </div>
+          </div>
+
+          <div class="detect-card">
+            <div class="detect-intro">
+              <div class="scan-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3"/><path d="M16 4h3a1 1 0 0 1 1 1v3"/><path d="M20 16v3a1 1 0 0 1-1 1h-3"/><path d="M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/></svg>
+              </div>
+              <div>
+                <b>不确定是不是诈骗？先检测</b>
+                <span>截图、短信、电话录音、视频都可以。</span>
+              </div>
+            </div>
+
+            <div class="detect-actions">
+              <div class="detect-action primary">
+                <div class="action-icon image"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 15l3-3 2 2 2-3 3 4"/></svg></div>
+                <div class="action-copy"><b>图片检测</b><span>截图、二维码、海报</span></div>
+                <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></div>
+              </div>
+              <div class="detect-action">
+                <div class="action-icon text"><svg viewBox="0 0 24 24"><path d="M7 8h10"/><path d="M7 12h7"/><path d="M5 19l3-3h9a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v13z"/></svg></div>
+                <div class="action-copy"><b>短信文字</b><span>复制粘贴</span></div>
+              </div>
+              <div class="detect-action">
+                <div class="action-icon audio"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M8 7v10"/><path d="M4 10v4"/><path d="M16 7v10"/><path d="M20 10v4"/></svg></div>
+                <div class="action-copy"><b>电话录音</b><span>听不清也能查</span></div>
+              </div>
+              <div class="detect-action">
+                <div class="action-icon video"><svg viewBox="0 0 24 24"><path d="M15 10l4.5-2.5v9L15 14"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg></div>
+                <div class="action-copy"><b>可疑视频</b><span>视频或录屏</span></div>
+              </div>
+              <div class="detect-action">
+                <div class="action-icon text"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v6c0 4.2-2.9 6.8-7 8-4.1-1.2-7-3.8-7-8V7l7-4z"/><path d="M9 12l2 2 4-5"/></svg></div>
+                <div class="action-copy"><b>直接问我</b><span>说出情况</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-label="简短安全提醒">
+          <div class="section-head">
+            <div>
+              <span class="section-title">安全提醒</span>
+              <span class="section-subtitle">只提醒最重要的事</span>
+            </div>
+          </div>
+          <div class="notice-card">
+            <div class="notice-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 4.3L2.9 17a2 2 0 0 0 1.7 3h14.8a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/></svg>
+            </div>
+            <div class="notice-copy">
+              <b>今天有 1 条可疑消息</b>
+              <span>像是假的退款客服。不要点链接，先问家人或官方客服。</span>
+            </div>
+            <button class="notice-button">查看详情</button>
+          </div>
+        </section>
+
+        <section class="section" aria-label="今日反诈知识入口">
+          <div class="section-head">
+            <div>
+              <span class="section-title">今天记住一句话</span>
+              <span class="section-subtitle">简单好记，关键时刻能用</span>
+            </div>
+            <a class="section-link" href="#">去学习</a>
+          </div>
+          <article class="learn-entry">
+            <div>
+              <span class="learn-kicker">今日提醒</span>
+              <span class="learn-title">验证码，谁要都不给。</span>
+              <span class="learn-desc">客服、警察、熟人都不会向你要验证码。</span>
+            </div>
+            <div class="learn-visual" aria-hidden="true">
+              <svg viewBox="0 0 24 24" style="width:44px;height:44px"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15z"/><path d="M9 8h6"/><path d="M9 12h4"/></svg>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <nav class="bottom-nav" aria-label="底部导航">
+        <div class="nav-item active"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></span>首页</div>
+        <div class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v6c0 4.2-2.9 6.8-7 8-4.1-1.2-7-3.8-7-8V7l7-4z"/></svg></span>守护</div>
+        <div class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15z"/></svg></span>学习</div>
+        <div class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg></span>资讯</div>
+        <div class="nav-item"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg></span>我的</div>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="server_url">http://192.168.1.100:8001</string>
+    <boolean name="consented" value="true" />
+    <boolean name="master_enabled" value="true" />
+    <boolean name="sms_enabled" value="true" />
+    <boolean name="wechat_enabled" value="false" />
+    <boolean name="alert_enabled" value="true" />
+</map>

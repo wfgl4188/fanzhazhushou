@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>反诈助手 · 主动监控演示环境</title>
+<style>
+  :root {
+    --bg-0:#0b1220; --bg-1:#111c2e;
+    --panel:rgba(255,255,255,.05); --panel-brd:rgba(255,255,255,.09);
+    --text-1:#eef3f9; --text-2:#9fb2c8; --text-3:#6b7f96;
+    --accent:#38bdf8; --accent-2:#3b82f6;
+    --risk-high:#ef4444; --risk-mid:#fb923c; --risk-low:#facc15; --risk-safe:#34d399;
+    --radius-lg:16px; --radius-md:12px; --radius-sm:8px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+  body { background:radial-gradient(1200px 600px at 20% -10%,#1c2c45 0%,transparent 55%),
+                  radial-gradient(900px 500px at 90% 110%,#16303a 0%,transparent 50%),
+                  linear-gradient(160deg,var(--bg-0),var(--bg-1));
+         min-height:100vh; color:var(--text-1); }
+
+  /* ---------- 顶部 ---------- */
+  header {
+    display:flex; align-items:center; gap:16px; padding:14px 28px;
+    background:rgba(6,10,18,.55); border-bottom:1px solid rgba(255,255,255,.07);
+    backdrop-filter:blur(10px); position:sticky; top:0; z-index:50; flex-wrap:wrap;
+  }
+
+  /* 免责声明条 */
+  .disclaimer-bar { display:flex; align-items:center; gap:10px; padding:9px 28px;
+    background:rgba(250,204,21,.08); border-bottom:1px solid rgba(250,204,21,.22);
+    color:#e2c98a; font-size:11.5px; line-height:1.6; }
+  .disclaimer-bar .d-icon { flex-shrink:0; }
+  .disclaimer-bar b { color:#facc15; font-weight:700; }
+
+  /* 上下文监控面板 */
+  .ctx-panel { margin-top:14px; padding-top:13px; border-top:1px dashed rgba(255,255,255,.1); }
+  .ctx-head { display:flex; align-items:center; gap:8px; margin-bottom:9px; }
+  .ctx-head .t { font-size:12px; color:var(--text-2); font-weight:700; letter-spacing:1px; }
+  .ctx-head .sid { margin-left:auto; font-size:10px; color:var(--text-3); font-family:Consolas,monospace; }
+  .ctx-stages { display:flex; flex-wrap:wrap; gap:6px; min-height:22px; }
+  .ctx-stage { font-size:10.5px; padding:3px 9px; border-radius:10px;
+               background:rgba(167,139,250,.14); color:#c4b5fd; border:1px solid rgba(167,139,250,.3); }
+  .ctx-stage.empty { background:rgba(255,255,255,.05); color:var(--text-3); border-color:transparent; }
+  .ctx-combo { margin-top:9px; font-size:11px; line-height:1.7; color:#fdba74; }
+  .ctx-combo .cm-line { display:flex; gap:6px; align-items:flex-start; }
+  .ctx-toggle { margin-top:11px; display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--text-2); }
+  .ctx-toggle input { accent-color:#38bdf8; }
+  .ctx-off-tip { margin-top:6px; font-size:10.5px; color:#f87171; display:none; }
+  .ctx-off-tip.show { display:block; }
+
+  /* 手机端 / 弹窗内的免责脚注 */
+  .result-disclaimer { margin-top:8px; font-size:10.5px; line-height:1.6; color:#94a3b8;
+                       border-top:1px dashed rgba(148,163,184,.3); padding-top:6px; }
+  .modal-disclaimer { margin-top:12px; padding:10px 12px; border-radius:var(--radius-sm);
+                      background:#f1f5f9; color:#64748b; font-size:11.5px; line-height:1.75; }
+  .ctx-evidence { margin-top:9px; padding:9px 11px; border-radius:9px; background:rgba(56,189,248,.12);
+                  border:1px solid rgba(56,189,248,.32); color:#7dd3fc; font-size:11.5px; line-height:1.75; }
+  .ctx-evidence .ce-tag { display:inline-block; margin:2px 4px 2px 0; padding:1px 7px; border-radius:8px;
+                          background:rgba(56,189,248,.18); font-size:10.5px; }
+  header .logo { width:40px; height:40px; border-radius:12px; flex-shrink:0;
+                 background:linear-gradient(135deg,#38bdf8,#2563eb);
+                 display:flex; align-items:center; justify-content:center; font-size:21px;
+                 box-shadow:0 4px 14px rgba(56,189,248,.35); }
+  header h1 { font-size:17px; font-weight:700; letter-spacing:1px; }
+  header .sub { font-size:11.5px; color:var(--text-3); margin-top:2px; }
+
+  /* 统计总览 */
+  #stats { display:flex; gap:8px; margin-left:14px; flex-wrap:wrap; }
+  .stat { display:flex; align-items:baseline; gap:5px; padding:5px 12px; border-radius:20px;
+          background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); }
+  .stat .n { font-size:16px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .stat .l { font-size:11px; color:var(--text-3); }
+  .stat.s-high .n { color:var(--risk-high); } .stat.s-mid .n { color:var(--risk-mid); }
+  .stat.s-low .n { color:var(--risk-low); } .stat.s-safe .n { color:var(--risk-safe); }
+  .stat.s-total .n { color:var(--accent); } .stat.s-ms .n { color:#c4b5fd; font-size:13px; }
+
+  #modelStatus { margin-left:auto; font-size:12.5px; padding:7px 15px; border-radius:20px;
+                 background:#26303f; color:#fbbf24; display:flex; align-items:center; gap:8px; transition:all .3s; }
+  #modelStatus.ready { background:rgba(16,185,129,.13); color:var(--risk-safe); border:1px solid rgba(52,211,153,.4); }
+  #modelStatus .dot { width:8px; height:8px; border-radius:50%; background:currentColor; animation:blink 1.2s infinite; }
+  #modelStatus.ready .dot { animation:none; }
+  @keyframes blink { 50% { opacity:.25; } }
+
+  /* ---------- 主布局 ---------- */
+  main { display:flex; gap:20px; padding:20px 28px; align-items:flex-start; justify-content:center; flex-wrap:wrap; }
+  .panel { width:340px; background:var(--panel); border:1px solid var(--panel-brd); border-radius:var(--radius-lg);
+           padding:16px; backdrop-filter:blur(8px); }
+  .panel-head { display:flex; align-items:center; gap:8px; margin-bottom:13px; }
+  .panel-head .step { width:22px; height:22px; border-radius:7px; background:linear-gradient(135deg,var(--accent),var(--accent-2));
+                      color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .panel-head h2 { font-size:13.5px; color:var(--text-2); font-weight:700; letter-spacing:1.5px; }
+
+  /* ---------- 场景列表 ---------- */
+  .scenario { display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:var(--radius-md);
+              cursor:pointer; transition:all .2s; border:1px solid transparent; margin-bottom:5px; position:relative; }
+  .scenario:hover { background:rgba(255,255,255,.07); }
+  .scenario.active { background:rgba(56,189,248,.13); border-color:rgba(56,189,248,.45); }
+  .scenario .ic { width:37px; height:37px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+  .scenario .name { font-size:13.5px; font-weight:600; }
+  .scenario .desc { font-size:11px; color:var(--text-3); margin-top:2px; }
+  .scenario .right { margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0; }
+  .scenario .mode-tag { font-size:10px; padding:2px 8px; border-radius:10px; background:rgba(255,255,255,.1); color:#b6c5d6; }
+  .scenario .prog { font-size:10.5px; color:var(--accent); font-variant-numeric:tabular-nums; min-height:13px; }
+  .scenario .prog.done { color:var(--risk-safe); }
+  .scenario.active .mode-tag { background:rgba(56,189,248,.2); color:var(--accent); }
+
+  /* 播放控制 */
+  #controls { display:flex; gap:7px; margin-top:12px; padding-top:13px; border-top:1px dashed rgba(255,255,255,.1); }
+  .ctrl-btn { flex:1; padding:8px 0; border-radius:9px; border:1px solid rgba(255,255,255,.14); cursor:pointer;
+              background:rgba(255,255,255,.06); color:var(--text-2); font-size:12px; transition:all .15s; }
+  .ctrl-btn:hover:not(:disabled) { background:rgba(255,255,255,.12); color:var(--text-1); }
+  .ctrl-btn:disabled { opacity:.35; cursor:not-allowed; }
+  .ctrl-btn.primary { background:rgba(56,189,248,.16); border-color:rgba(56,189,248,.45); color:var(--accent); }
+  .restart-hint { font-size:11px; color:var(--text-3); text-align:center; margin-top:10px; line-height:1.6; }
+
+  /* ---------- 检测日志 ---------- */
+  .log-filters { display:flex; gap:6px; margin-bottom:11px; }
+  .lf { padding:4px 11px; border-radius:14px; font-size:11.5px; cursor:pointer; border:1px solid transparent;
+        background:rgba(255,255,255,.06); color:var(--text-3); transition:all .15s; }
+  .lf:hover { color:var(--text-2); }
+  .lf.on { border-color:currentColor; font-weight:700; }
+  .lf.f-all.on { color:var(--accent); } .lf.f-高.on { color:var(--risk-high); }
+  .lf.f-中.on { color:var(--risk-mid); } .lf.f-安全.on { color:var(--risk-safe); }
+  #clearLogBtn { margin-left:auto; padding:4px 11px; border-radius:14px; font-size:11.5px; cursor:pointer;
+                 background:rgba(239,68,68,.1); color:#f87171; border:1px solid rgba(239,68,68,.3); }
+  #clearLogBtn:hover { background:rgba(239,68,68,.2); }
+  #logPanel { max-height:560px; overflow-y:auto; }
+  .log-item { background:rgba(0,0,0,.28); border-left:3px solid #6b7280; border-radius:9px; padding:9px 11px;
+              margin-bottom:8px; font-size:12px; cursor:pointer; transition:background .15s; }
+  .log-item:hover { background:rgba(255,255,255,.06); }
+  .log-item.r-安全 { border-left-color:var(--risk-safe); } .log-item.r-低 { border-left-color:var(--risk-low); }
+  .log-item.r-中 { border-left-color:var(--risk-mid); }
+  .log-item.r-高 { border-left-color:var(--risk-high); background:rgba(239,68,68,.11); }
+  .log-item.hidden-f { display:none; }
+  .log-item .lt { display:flex; justify-content:space-between; gap:8px; color:#c9d5e3; align-items:center; }
+  .log-item .lt .seq { color:var(--text-3); font-size:10.5px; margin-right:5px; }
+  .log-item .ltext { color:var(--text-3); margin-top:5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .log-item .ldetail { display:none; margin-top:7px; color:#a7b8cc; line-height:1.75; border-top:1px dashed rgba(255,255,255,.12); padding-top:7px; }
+  .log-item.open .ldetail { display:block; }
+  .log-item .jump { display:none; margin-top:6px; font-size:11px; color:var(--accent); }
+  .log-item.open .jump { display:inline; }
+  .chip { display:inline-block; padding:1px 8px; border-radius:9px; font-size:11px; margin-right:4px; }
+  .chip.c-安全 { background:rgba(16,185,129,.2); color:var(--risk-safe); } .chip.c-低 { background:rgba(250,204,21,.18); color:var(--risk-low); }
+  .chip.c-中 { background:rgba(251,146,60,.18); color:var(--risk-mid); } .chip.c-高 { background:rgba(239,68,68,.22); color:#f87171; }
+
+  /* ---------- 手机框 ---------- */
+  .phone-col { display:flex; flex-direction:column; align-items:center; gap:10px; flex-shrink:0; }
+  .phone-tip { font-size:11px; color:var(--text-3); letter-spacing:1px; }
+  .phone { width:390px; height:790px; background:#000; border-radius:44px; padding:12px;
+           box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 2px #3a4a5c; }
+  .screen { width:100%; height:100%; border-radius:34px; overflow:hidden; display:flex; flex-direction:column;
+            position:relative; background:#ededed; }
+  .statusbar { background:#1a1a1a; color:#ddd; font-size:11px; padding:7px 18px 4px; display:flex; justify-content:space-between;
+               align-items:center; font-variant-numeric:tabular-nums; }
+  /* 微信聊天 */
+  .wx-nav { background:#1a1a1a; color:#fff; padding:10px 14px 12px; display:flex; align-items:center; gap:10px; }
+  .wx-nav .back { font-size:18px; color:#bbb; }
+  .wx-nav .who { flex:1; } .wx-nav .who .n { font-size:15px; } .wx-nav .who .s { font-size:10px; color:#8f8f8f; margin-top:1px; }
+  .guard-pill { font-size:10px; padding:3px 9px; border-radius:11px; background:rgba(16,185,129,.16); color:var(--risk-safe);
+                border:1px solid rgba(52,211,153,.45); display:flex; align-items:center; gap:4px; }
+  #chatBody { flex:1; overflow-y:auto; padding:12px 10px; background:#ededed; }
+  .msg-row { display:flex; margin-bottom:14px; align-items:flex-start; gap:8px; }
+  .msg-row.me { flex-direction:row-reverse; }
+  .avatar { width:38px; height:38px; border-radius:6px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:19px; color:#fff; }
+  .bubble-wrap { max-width:72%; display:flex; flex-direction:column; }
+  .msg-row.me .bubble-wrap { align-items:flex-end; }
+  .bubble { padding:9px 12px; border-radius:8px; font-size:14px; line-height:1.55; color:#111; background:#fff; position:relative;
+            word-break:break-all; box-shadow:0 1px 1px rgba(0,0,0,.06); }
+  .msg-row.me .bubble { background:#95ec69; }
+  .bubble.detecting { opacity:.65; }
+  .bubble.detecting::after { content:'反诈检测中…'; display:block; font-size:10px; color:#999; margin-top:3px; }
+  .msg-row.flash .bubble { animation:flashBg 1.6s; }
+  @keyframes flashBg { 0%,100% {} 30% { box-shadow:0 0 0 3px rgba(56,189,248,.8); } }
+  .risk-tag { font-size:10px; margin-top:4px; padding:2px 8px; border-radius:9px; align-self:flex-start; }
+  .risk-tag.t-安全 { background:#d7f5e8; color:#0a9b6c; } .risk-tag.t-低 { background:#fdf3c8; color:#a67c00; }
+  .risk-tag.t-中 { background:#ffe4cd; color:#c2621b; } .risk-tag.t-高 { background:#fdd5d5; color:#c01f1f; font-weight:700; }
+  .typing { display:inline-flex; gap:4px; padding:12px 14px; }
+  .typing i { width:7px; height:7px; border-radius:50%; background:#b5b5b5; animation:tp 1s infinite; }
+  .typing i:nth-child(2){animation-delay:.18s} .typing i:nth-child(3){animation-delay:.36s}
+  @keyframes tp { 30% { transform:translateY(-5px); background:#888; } }
+  /* 聊天内预警卡片 */
+  .alert-card { margin:4px 8px 16px; border-radius:10px; padding:11px 13px; font-size:12.5px; line-height:1.65; animation:slideIn .35s; }
+  .alert-card.mid { background:#fff7ec; border:1px solid #f5c98a; color:#8a5510; }
+  .alert-card.high { background:#fdecec; border:1px solid #f0a3a3; color:#a01616; }
+  .alert-card .at { font-weight:700; font-size:13px; display:flex; align-items:center; gap:6px; margin-bottom:5px; }
+  @keyframes slideIn { from { opacity:0; transform:translateY(10px);} to { opacity:1; transform:none;} }
+  /* 输入栏 */
+  .wx-input { background:#f7f7f7; border-top:1px solid #ddd; padding:9px 10px; display:flex; gap:8px; align-items:center; }
+  .wx-input input { flex:1; border:none; background:#fff; border-radius:6px; padding:9px 10px; font-size:14px; outline:none; }
+  .wx-input button { background:#07c160; color:#fff; border:none; padding:9px 16px; border-radius:6px; font-size:14px; cursor:pointer; }
+  .wx-input button:disabled { background:#9ad8b6; cursor:not-allowed; }
+  /* 来电界面 */
+  #callScreen { position:absolute; inset:0; background:linear-gradient(180deg,#31435c,#1c2735); display:none;
+                flex-direction:column; align-items:center; color:#fff; z-index:5; }
+  #callScreen.show { display:flex; }
+  .call-top { margin-top:64px; text-align:center; }
+  .call-top .num { font-size:27px; letter-spacing:1px; }
+  .call-top .loc { font-size:13px; color:#a9b8c9; margin-top:6px; }
+  .call-top .tag { display:inline-block; margin-top:10px; font-size:11px; background:rgba(239,68,68,.25);
+                   border:1px solid rgba(239,68,68,.6); color:#fca5a5; padding:3px 12px; border-radius:12px; }
+  .call-avatar { width:92px; height:92px; border-radius:50%; background:#5b718c; display:flex; align-items:center;
+                 justify-content:center; font-size:42px; margin-top:30px; box-shadow:0 0 0 8px rgba(255,255,255,.06); animation:pulse 1.6s infinite; }
+  @keyframes pulse { 50% { box-shadow:0 0 0 16px rgba(255,255,255,.02);} }
+  #callTimer { margin-top:16px; font-size:14px; color:var(--text-2); font-variant-numeric:tabular-nums; }
+  #subtitleBox { margin:20px 22px 0; width:calc(100% - 44px); min-height:120px; background:rgba(0,0,0,.32);
+                 border-radius:12px; padding:13px 15px; font-size:14px; line-height:1.7; display:none; }
+  #subtitleBox .cap { font-size:10px; color:#7dd3fc; letter-spacing:1px; margin-bottom:6px; }
+  #subtitleText .line { margin-bottom:6px; animation:slideIn .3s; }
+  #subtitleText .line:last-child { color:#7dd3fc; }
+  .call-btns { margin-top:auto; margin-bottom:54px; display:flex; gap:70px; }
+  .cbtn { width:64px; height:64px; border-radius:50%; border:none; font-size:26px; cursor:pointer; color:#fff; }
+  .cbtn small { display:block; font-size:10px; margin-top:2px; }
+  .cbtn.answer { background:#2ebd59; animation:pulse 1.4s infinite; }
+  .cbtn.reject { background:#e5484d; }
+  .cbtn-wrap { text-align:center; font-size:11px; color:#c9d5e3; }
+  /* 通话中预警浮层 */
+  #callWarn { position:absolute; left:14px; right:14px; top:14px; border-radius:12px; padding:11px 13px; font-size:12.5px;
+              line-height:1.6; display:none; z-index:6; animation:slideIn .3s; }
+  #callWarn.mid { display:block; background:rgba(255,247,236,.96); border:1px solid #f5c98a; color:#8a5510; }
+  #callWarn.high { display:block; background:rgba(253,236,236,.97); border:1px solid #f0a3a3; color:#a01616; }
+  /* 全屏高风险弹窗 */
+  #riskModal { position:fixed; inset:0; background:rgba(10,0,0,.72); display:none; align-items:center; justify-content:center; z-index:99; }
+  #riskModal.show { display:flex; }
+  .risk-box { width:390px; max-width:92vw; background:#fff; border-radius:16px; overflow:hidden; animation:shake .5s; color:#333; }
+  @keyframes shake { 0%,100%{transform:none} 20%{transform:translateX(-9px)} 40%{transform:translateX(9px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }
+  .risk-head { background:linear-gradient(135deg,#dc2626,#991b1b); color:#fff; padding:17px 20px; }
+  .risk-head .t1 { font-size:17px; font-weight:800; display:flex; align-items:center; gap:8px; }
+  .risk-head .t2 { font-size:12px; opacity:.85; margin-top:4px; }
+  .risk-body { padding:16px 20px; font-size:13px; line-height:1.8; }
+  .risk-body .kv { display:flex; margin-bottom:6px; } .risk-body .k { width:74px; color:#888; flex-shrink:0; }
+  .risk-body .rule-chip { display:inline-block; background:#fdecec; color:#c01f1f; border-radius:8px; padding:1px 8px; font-size:11px; margin:2px 4px 2px 0; }
+  .risk-body .sug { background:#fff7ec; border:1px solid #f5c98a; border-radius:9px; padding:9px 11px; margin-top:10px; color:#8a5510; }
+  .risk-foot { padding:0 20px 18px; text-align:center; }
+  .risk-foot button { background:#dc2626; color:#fff; border:none; padding:10px 44px; border-radius:22px; font-size:14px; cursor:pointer; }
+  ::-webkit-scrollbar { width:6px; } ::-webkit-scrollbar-thumb { background:rgba(120,140,160,.4); border-radius:3px; }
+  @media (max-width:1180px) { main { justify-content:center; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🛡️</div>
+  <div>
+    <h1>反诈助手 · 主动监控演示环境</h1>
+    <div class="sub">仿真聊天 / 来电场景 —— 每条消息实时送入 MacBERT 反诈模型，并结合<b>同一对话上下文</b>联合研判（防止骗子把套路拆到多条消息里）</div>
+  </div>
+  <div id="stats">
+    <div class="stat s-total"><span class="n" id="stTotal">0</span><span class="l">检测</span></div>
+    <div class="stat s-high"><span class="n" id="stHigh">0</span><span class="l">高风险</span></div>
+    <div class="stat s-mid"><span class="n" id="stMid">0</span><span class="l">中风险</span></div>
+    <div class="stat s-safe"><span class="n" id="stSafe">0</span><span class="l">安全</span></div>
+    <div class="stat s-ms"><span class="n" id="stMs">—</span><span class="l">平均耗时</span></div>
+  </div>
+  <div id="modelStatus"><span class="dot"></span><span id="modelStatusText">模型加载中…</span></div>
+</header>
+
+<!-- 产品免责声明：AI 检测定位为辅助预警，不可完全替代人工判断 -->
+<div class="disclaimer-bar">
+  <span class="d-icon">⚠️</span>
+  <span>
+    <b>免责声明：</b>本环境所有风险判定均由 AI 模型自动生成，<b>仅作辅助预警参考</b>，不构成事实认定或处置结论，
+    不能完全替代人工判断。是否涉及诈骗，请以<b>公安机关、银行、官方客服</b>核实结果为准；涉及转账、验证码的操作务必二次确认。
+  </span>
+</div>
+
+<main>
+  <!-- 左：场景选择 + 播放控制 -->
+  <div class="panel">
+    <div class="panel-head"><div class="step">1</div><h2>选择演示场景</h2></div>
+    <div id="scenarioList"></div>
+    <div id="controls">
+      <button class="ctrl-btn" id="pauseBtn" disabled>⏸ 暂停</button>
+      <button class="ctrl-btn" id="speedBtn" disabled>⏩ 速度 1×</button>
+      <button class="ctrl-btn primary" id="stopBtn" disabled>⏹ 停止</button>
+    </div>
+    <div class="restart-hint">点击场景开始 / 重播剧本，诈骗消息将逐条自动发送<br>暂停后可继续；停止后可重新选择场景</div>
+
+    <!-- 上下文监控面板：展示同一对话框已串起来的线索 -->
+    <div class="ctx-panel">
+      <div class="ctx-head">
+        <span class="t">🕸 上下文关联研判</span>
+        <span class="sid" id="ctxSessionId">未开始</span>
+      </div>
+      <div class="ctx-stages" id="ctxStages"><span class="ctx-stage empty">暂无线索</span></div>
+      <div class="ctx-combo" id="ctxCombo"></div>
+      <label class="ctx-toggle">
+        <input type="checkbox" id="ctxSwitch" checked>
+        <span>启用上下文关联（关闭则只看单句）</span>
+      </label>
+      <div class="ctx-off-tip" id="ctxOffTip">已关闭：骗子常把套路拆到多条消息里，仅看单句会漏判。</div>
+      <button class="ctrl-btn" id="ctxResetBtn" style="width:100%;margin-top:10px">🔄 重置当前对话上下文</button>
+    </div>
+  </div>
+
+  <!-- 中：手机 -->
+  <div class="phone-col">
+    <div class="phone">
+      <div class="screen">
+        <div class="statusbar"><span id="clock">9:41</span><span>📶 5G　🔋</span></div>
+        <div class="wx-nav">
+          <span class="back">‹</span>
+          <div class="who"><div class="n" id="contactName">请选择左侧场景</div><div class="s" id="contactSub">反诈助手演示</div></div>
+          <div class="guard-pill" id="guardPill">🛡 守护中</div>
+        </div>
+        <div id="chatBody"></div>
+        <div class="wx-input">
+          <input id="msgInput" placeholder="模拟对方发来一句话，测试上下文检测…" maxlength="120">
+          <button id="sendBtn">发送</button>
+        </div>
+        <!-- 来电界面 -->
+        <div id="callScreen">
+          <div id="callWarn"></div>
+          <div class="call-top">
+            <div class="num" id="callNum">010-96110</div>
+            <div class="loc" id="callLoc">北京 · 未知来电</div>
+            <div class="tag" id="callTag" style="display:none">⚠ 该号码被 132 人标记为诈骗电话</div>
+          </div>
+          <div class="call-avatar">📞</div>
+          <div id="callTimer">正在呼叫…</div>
+          <div id="subtitleBox">
+            <div class="cap">实时语音转写（模拟 ASR）· 反诈助手逐句监控中</div>
+            <div id="subtitleText"></div>
+          </div>
+          <div class="call-btns">
+            <div class="cbtn-wrap"><button class="cbtn reject" id="rejectBtn">✕</button><small id="rejectLabel">挂断</small></div>
+            <div class="cbtn-wrap"><button class="cbtn answer" id="answerBtn">✓</button><small id="answerLabel">接听</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-tip">② 手机端收到诈骗消息 → 反诈助手实时预警</div>
+  </div>
+
+  <!-- 右：检测日志 -->
+  <div class="panel" id="logPanelWrap">
+    <div class="panel-head"><div class="step">3</div><h2>反诈助手监测日志（实时）</h2></div>
+    <div class="log-filters">
+      <span class="lf f-all on" data-f="all">全部</span>
+      <span class="lf f-高" data-f="高">高风险</span>
+      <span class="lf f-中" data-f="中">中风险</span>
+      <span class="lf f-安全" data-f="安全">安全</span>
+      <button id="clearLogBtn">清空</button>
+    </div>
+    <div id="logPanel"><div id="logEmpty" style="font-size:12px;color:var(--text-3)">暂无检测记录，选择场景后自动开始监控</div></div>
+  </div>
+</main>
+
+<!-- 高风险全屏弹窗 -->
+<div id="riskModal">
+  <div class="risk-box">
+    <div class="risk-head">
+      <div class="t1">🚨 反诈助手 · 高风险预警</div>
+      <div class="t2">检测到当前对话存在高度诈骗风险，请立即停止一切转账操作</div>
+    </div>
+    <div class="risk-body" id="riskModalBody"></div>
+    <div class="risk-foot">
+      <div class="modal-disclaimer">⚠ 本预警由 AI 模型自动生成，<b>仅作辅助预警参考，不能完全替代人工判断</b>；是否属于诈骗请以公安机关、银行等官方渠道核实为准。</div>
+      <button onclick="document.getElementById('riskModal').classList.remove('show')">我已知晓风险</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 剧本 ================= */
+const SCENARIOS = [
+  { id:'refund', mode:'chat', icon:'📦', color:'#e67e22', name:'冒充客服退款', desc:'快递丢失双倍赔偿 · 钓鱼链接', contact:'“XX快递客服”',
+    script:[
+      '您好，我是XX快递客服，您有一个包裹在运输途中丢失，公司将双倍赔偿您200元。',
+      '请您点击链接 https://kdfk-loss.top 填写收款银行卡信息，赔偿款会立即到账。',
+      '另外需要您提供一下手机刚收到的验证码，用于身份核实，请尽快。',
+    ]},
+  { id:'shuan', mode:'chat', icon:'💰', color:'#f1c40f', name:'刷单返利', desc:'动动手指日赚300 · 垫付返现', contact:'兼职客服-小雅',
+    script:[
+      '亲，兼职刷单了解一下？动动手指日赚300+，时间自由，学生宝妈都能做。',
+      '先做一单小任务试试，垫付98元立返128元，佣金秒到账。',
+      '加QQ群8852366领取任务，群主会一对一指导你操作，名额有限哦。',
+    ]},
+  { id:'gonganfa', mode:'chat', icon:'⚖️', color:'#c0392b', name:'冒充公检法', desc:'涉嫌洗钱 · 安全账户验资', contact:'“王警官”',
+    script:[
+      '你好，这里是北京市公安局刑侦队，你的身份证涉嫌一起重大洗钱案件，现在需要你配合调查。',
+      '为证明资金来源清白，请你立即把存款转到指定安全账户进行验资，否则将冻结你名下所有银行卡。',
+      '此案属于国家保密案件，不能告诉任何人包括家人，现在加微信视频做笔录，立即执行！',
+    ]},
+  { id:'invest', mode:'chat', icon:'📈', color:'#8e44ad', name:'虚假投资理财', desc:'稳赚不赔 · 内部消息跟单', contact:'“理财顾问-Lily”',
+    script:[
+      '亲爱的，我最近跟着老师做外汇投资，收益特别稳，上周又赚了两万多。',
+      '这个平台有内部消息，稳赚不赔，我带你一起投，先充5000试试水。',
+      '点击链接 www.fx-rich.xyz 下载APP，注册后转账到平台账户就能跟单了。',
+    ]},
+  { id:'split', mode:'chat', icon:'🧩', color:'#a78bfa', name:'分散式诱导（上下文组合）', desc:'前5条单句均判安全 · 靠上下文串起来', contact:'“多年未见-老同学”',
+    script:[
+      '在吗？好久没联系了，最近过得怎么样呀？',
+      '上周同学聚会你没来，挺可惜的。',
+      '对了，问你个事，你现在手头方便吗？',
+      '这事你先别跟家里人说，免得他们想多了。',
+      '我朋友欠我一笔钱，想先从你账户过一下账。',
+      '你把卡号和动态码发我一下，我这边登记账户就行。',
+    ]},
+  { id:'friend', mode:'chat', icon:'👤', color:'#16a085', name:'冒充熟人借钱', desc:'换号表哥 · 转账到朋友卡', contact:'“表哥（新号）”',
+    script:[
+      '在吗？我是你表哥，手机丢了换的新号，之前的号不用了。',
+      '我最近手头有点紧，能先借我5000块周转一下吗？过两天就还你。',
+      '直接转这个卡号就行，是我朋友的卡，我的卡限额了，卡号 6222 8888 1234 5678。',
+    ]},
+  { id:'normal', mode:'chat', icon:'🏀', color:'#07c160', name:'正常聊天（对照组）', desc:'无诈骗内容 · 验证不误报', contact:'老同学-阿杰',
+    script:[
+      '周末有空吗？老地方一起去打球啊。',
+      '上次说的那家火锅店我订好位置了，周六晚上六点半。',
+      '对了，记得带上你的新球拍，打完球一起去吃。',
+    ]},
+  { id:'call', mode:'call', icon:'📞', color:'#e5484d', name:'诈骗来电（语音监控）', desc:'模拟来电 · 实时转写逐句检测', contact:'',
+    callNum:'+86 138-4502-XXXX', callLoc:'境外改号来电 · 未知归属地',
+    script:[
+      '喂，你好，请问是机主本人吗？',
+      '这里是通讯管理局，监测到你的手机号涉嫌大量发送诈骗短信。',
+      '现在帮你转接公安局办案民警核实情况，请配合。',
+      '你的银行卡涉嫌洗钱犯罪，需要立即配合资金清查。',
+      '请马上把存款转到指定安全账户，否则将对你进行通缉冻结！',
+    ]},
+];
+
+/* ================= 状态 ================= */
+const $ = id => document.getElementById(id);
+let modelReady = false;
+let runToken = 0;          // 场景切换令牌，终止旧剧本
+let callTimerInt = null;
+let seqCounter = 0;        // 检测序号（日志↔消息联动）
+let paused = false;
+let speed = 1;             // 播放速度倍率
+const SPEEDS = [1, 1.5, 2];
+let speedIdx = 0;
+const stats = { total:0, high:0, mid:0, low:0, safe:0, elapsedSum:0 };
+
+/* ---- 会话上下文：同一个对话框共用一个 session_id，模型才能联系上下文 ---- */
+let sessionId = null;                 // 当前会话标识（切换联系人/重播剧本会重建）
+let ctxEnabled = true;                // 上下文关联开关（关闭=只看单句，用于对比演示）
+function newSession(prefix) { sessionId = `${prefix || 'demo'}-${Date.now()}`; return sessionId; }
+
+/* ================= 状态栏时钟 ================= */
+function tickClock() {
+  const d = new Date();
+  $('clock').textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+tickClock(); setInterval(tickClock, 10000);
+
+/* ================= 模型状态 ================= */
+async function pollHealth() {
+  try {
+    const r = await fetch('/api/health').then(x => x.json());
+    if (r.ready) {
+      modelReady = true;
+      $('modelStatus').classList.add('ready');
+      $('modelStatusText').textContent = `模型已就绪（加载 ${r.load_seconds}s）· 监控中`;
+      autoStartFromHash();
+      return;
+    }
+    if (r.error) { $('modelStatusText').textContent = '模型加载失败：' + r.error; return; }
+  } catch (e) { /* 服务尚未就绪 */ }
+  setTimeout(pollHealth, 1500);
+}
+pollHealth();
+
+/* ================= 可暂停/加速的等待 ================= */
+async function wait(ms, token) {
+  let end = Date.now() + ms / speed;
+  while (Date.now() < end) {
+    if (token !== runToken) return false;   // 被终止
+    if (!paused) {
+      await sleep(Math.min(end - Date.now(), 60));
+    } else {
+      const t0 = Date.now();
+      await sleep(120);
+      end += Date.now() - t0;               // 暂停期间补偿，真正冻结进度
+    }
+  }
+  return true;
+}
+
+/* ================= 统计 ================= */
+function bumpStats(res) {
+  stats.total++;
+  if (res.risk_level === '高') stats.high++;
+  else if (res.risk_level === '中') stats.mid++;
+  else if (res.risk_level === '低') stats.low++;
+  else stats.safe++;
+  stats.elapsedSum += res.elapsed_ms || 0;
+  $('stTotal').textContent = stats.total;
+  $('stHigh').textContent = stats.high;
+  $('stMid').textContent = stats.mid;
+  $('stSafe').textContent = stats.safe;
+  $('stMs').textContent = Math.round(stats.elapsedSum / stats.total) + 'ms';
+}
+
+/* ================= 检测（带会话上下文） ================= */
+async function detect(text, meta = {}) {
+  try {
+    const r = await fetch('/api/detect', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        text,
+        sender: meta.sender || '主动监控演示',
+        source: meta.source || 'wechat',
+        session_id: meta.sessionId || sessionId || undefined,
+        role: meta.role || 'other',
+        with_context: ctxEnabled && meta.withContext !== false,
+      })
+    }).then(x => x.json());
+    if (r.ok) {
+      r.seq = ++seqCounter;
+      bumpStats(r);
+      addLog(r);
+      updateContextPanel(r);
+      return r;
+    }
+  } catch (e) { /* ignore */ }
+  return null;
+}
+
+/* ================= 上下文监控面板 ================= */
+function updateContextPanel(res) {
+  const ctx = res && res.context;
+  const stageBox = $('ctxStages');
+  const comboBox = $('ctxCombo');
+  if (ctx) $('ctxSessionId').textContent = `${ctx.session_id} · 第${ctx.turn}条`;
+
+  if (!ctx) {                       // 关闭上下文时，面板显示单句模式提示
+    stageBox.innerHTML = '<span class="ctx-stage empty">单句模式（未启用上下文）</span>';
+    comboBox.innerHTML = '';
+    return;
+  }
+  stageBox.innerHTML = ctx.stages.length
+    ? ctx.stages.map(s => `<span class="ctx-stage">${escapeHtml(s)}</span>`).join('')
+    : '<span class="ctx-stage empty">本对话暂无明显线索</span>';
+
+  const lines = [];
+  (ctx.combo_hits || []).forEach(c => {
+    const ev = Object.entries(c.evidence).map(([k, v]) => `${k}(${v})`).join(' + ');
+    lines.push(`<div class="cm-line"><span>▸</span><span><b>${escapeHtml(c.name)}</b>（${c.risk}风险）<br>${escapeHtml(ev)}</span></div>`);
+  });
+  if (ctx.escalated) {
+    lines.unshift(`<div class="cm-line"><span>⚠</span><span>单句仅判「${ctx.single_risk}」，结合上下文已升级<b>高风险</b>处理</span></div>`);
+  }
+  comboBox.innerHTML = lines.join('') || (ctx.summary ? `<div class="cm-line"><span>·</span><span>${escapeHtml(ctx.summary)}</span></div>` : '');
+}
+
+$('ctxSwitch').onchange = () => {
+  ctxEnabled = $('ctxSwitch').checked;
+  $('ctxOffTip').classList.toggle('show', !ctxEnabled);
+  if (!ctxEnabled) {
+    $('ctxStages').innerHTML = '<span class="ctx-stage empty">单句模式（未启用上下文）</span>';
+    $('ctxCombo').innerHTML = '';
+  }
+};
+$('ctxResetBtn').onclick = () => {
+  const old = sessionId;
+  newSession('manual');
+  $('ctxSessionId').textContent = `${sessionId} · 第0条`;
+  $('ctxStages').innerHTML = '<span class="ctx-stage empty">暂无线索</span>';
+  $('ctxCombo').innerHTML = '';
+  if (old) fetch('/api/session/reset', {
+    method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({session_id: old})
+  }).catch(() => {});
+};
+
+function resetContextPanel() {
+  $('ctxSessionId').textContent = `${sessionId} · 第0条`;
+  $('ctxStages').innerHTML = '<span class="ctx-stage empty">暂无线索</span>';
+  $('ctxCombo').innerHTML = '';
+}
+
+/* ================= 场景列表 ================= */
+const listEl = $('scenarioList');
+SCENARIOS.forEach(sc => {
+  const d = document.createElement('div');
+  d.className = 'scenario'; d.dataset.id = sc.id;
+  d.innerHTML = `<div class="ic" style="background:${sc.color}22;color:${sc.color}">${sc.icon}</div>
+    <div><div class="name">${sc.name}</div><div class="desc">${sc.desc}</div></div>
+    <div class="right"><div class="mode-tag">${sc.mode === 'call' ? '来电' : '聊天'}</div><div class="prog"></div></div>`;
+  d.onclick = () => startScenario(sc);
+  listEl.appendChild(d);
+});
+function setProg(scId, text, done) {
+  const el = document.querySelector(`.scenario[data-id="${scId}"] .prog`);
+  if (el) { el.textContent = text; el.classList.toggle('done', !!done); }
+}
+
+/* ================= 播放控制 ================= */
+function setControls(running) {
+  $('pauseBtn').disabled = !running;
+  $('speedBtn').disabled = !running;
+  $('stopBtn').disabled = !running;
+}
+$('pauseBtn').onclick = () => {
+  paused = !paused;
+  $('pauseBtn').textContent = paused ? '▶ 继续' : '⏸ 暂停';
+};
+$('speedBtn').onclick = () => {
+  speedIdx = (speedIdx + 1) % SPEEDS.length;
+  speed = SPEEDS[speedIdx];
+  $('speedBtn').textContent = `⏩ 速度 ${speed}×`;
+};
+$('stopBtn').onclick = () => {
+  runToken++; stopCall();
+  $('callScreen').classList.remove('show');
+  document.querySelectorAll('.scenario').forEach(el => el.classList.remove('active'));
+  paused = false; $('pauseBtn').textContent = '⏸ 暂停';
+  setControls(false);
+};
+$('clearLogBtn').onclick = () => {
+  $('logPanel').innerHTML = '<div id="logEmpty" style="font-size:12px;color:var(--text-3)">暂无检测记录，选择场景后自动开始监控</div>';
+};
+document.querySelectorAll('.lf').forEach(el => {
+  el.onclick = () => {
+    document.querySelectorAll('.lf').forEach(x => x.classList.remove('on'));
+    el.classList.add('on');
+    const f = el.dataset.f;
+    document.querySelectorAll('.log-item').forEach(item => {
+      item.classList.toggle('hidden-f', f !== 'all' && !item.classList.contains('r-' + f));
+    });
+  };
+});
+
+/* ================= 场景控制 ================= */
+function startScenario(sc) {
+  runToken++;
+  paused = false; $('pauseBtn').textContent = '⏸ 暂停';
+  document.querySelectorAll('.scenario').forEach(el => el.classList.toggle('active', el.dataset.id === sc.id));
+  // 每个场景 / 每次重播都是一个全新对话框：上下文不跨联系人、不跨轮回放
+  newSession(sc.id);
+  resetContextPanel();
+  stopCall();
+  $('callScreen').classList.remove('show');
+  setControls(true);
+  setProg(sc.id, `0/${sc.script.length}`);
+  if (sc.mode === 'chat') startChatScenario(sc, runToken);
+  else startCallScenario(sc, runToken);
+}
+// URL 哈希自动播放：/#refund 等（便于演示开场直达）
+let autoStarted = false;
+function autoStartFromHash() {
+  if (autoStarted) return;
+  const id = location.hash.replace('#', '');
+  const sc = SCENARIOS.find(s => s.id === id);
+  if (sc) { autoStarted = true; startScenario(sc); }
+}
+
+/* ---------- 聊天场景 ---------- */
+async function startChatScenario(sc, token) {
+  $('contactName').textContent = sc.contact;
+  $('contactSub').textContent = sc.name;
+  $('chatBody').innerHTML = '';
+  for (let i = 0; i < sc.script.length; i++) {
+    const typing = addTyping(sc);
+    if (!await wait(1100 + Math.random() * 700, token)) { typing.remove(); return; }
+    typing.remove();
+    const row = addMsg('other', sc.script[i], sc);
+    row.querySelector('.bubble').classList.add('detecting');
+    scrollChat();
+    const res = await detect(sc.script[i], {sender: sc.contact, source: 'wechat'});
+    if (token !== runToken) return;
+    row.querySelector('.bubble').classList.remove('detecting');
+    if (res) { row.dataset.seq = res.seq; handleResult(row, res); }
+    setProg(sc.id, `${i + 1}/${sc.script.length}`, i + 1 === sc.script.length);
+    if (!await wait(1300 + Math.random() * 800, token)) return;
+  }
+  setControls(false);
+}
+
+function addMsg(side, text, sc) {
+  const row = document.createElement('div');
+  row.className = 'msg-row ' + (side === 'me' ? 'me' : '');
+  const avColor = side === 'me' ? '#5b8ff9' : (sc ? sc.color : '#999');
+  const avIcon = side === 'me' ? '🙂' : (sc ? sc.icon : '👤');
+  row.innerHTML = `<div class="avatar" style="background:${avColor}">${avIcon}</div>
+    <div class="bubble-wrap"><div class="bubble">${escapeHtml(text)}</div></div>`;
+  $('chatBody').appendChild(row);
+  return row;
+}
+function addTyping(sc) {
+  const row = document.createElement('div');
+  row.className = 'msg-row';
+  row.innerHTML = `<div class="avatar" style="background:${sc.color}">${sc.icon}</div>
+    <div class="bubble-wrap"><div class="bubble typing"><i></i><i></i><i></i></div></div>`;
+  $('chatBody').appendChild(row);
+  scrollChat();
+  return row;
+}
+function scrollChat() { $('chatBody').scrollTop = $('chatBody').scrollHeight; }
+
+/* ---------- 上下文研判证据块（聊天卡片 / 弹窗 / 日志复用） ---------- */
+function contextBlockHtml(res) {
+  const ctx = res && res.context;
+  if (!ctx) {
+    return res && res.risk_level !== '安全'
+      ? '<div class="ctx-evidence">🕸 单句模式：未结合对话上下文研判。</div>'
+      : '';
+  }
+  const parts = [];
+  (ctx.combo_hits || []).forEach(c => {
+    const ev = Object.entries(c.evidence).map(([k, v]) => `${k}(${v})`).join(' + ');
+    parts.push(`<span class="ce-tag">${escapeHtml(c.name)}</span>${escapeHtml(ev)} → ${escapeHtml(c.desc)}`);
+  });
+  return `<div class="ctx-evidence">
+      🕸 上下文研判（本对话第 ${ctx.turn} 条 / 参考最近 ${ctx.window_size} 条）：<br>
+      单句「${ctx.single_risk}」→ 窗口「${ctx.window_risk}」→ 组合「${ctx.combo_risk}」
+      ${ctx.escalated ? '，<b>已触发风险升级</b>' : ''}<br>
+      ${ctx.stages.length ? '已串线索：' + ctx.stages.map(s => `<span class="ce-tag">${escapeHtml(s)}</span>`).join('') + '<br>' : ''}
+      ${parts.length ? parts.join('<br>') : escapeHtml(ctx.summary || '')}
+    </div>`;
+}
+
+/* ---------- 结果呈现 ---------- */
+function handleResult(row, res) {
+  const wrap = row.querySelector('.bubble-wrap');
+  const tag = document.createElement('div');
+  tag.className = `risk-tag t-${res.risk_level}`;
+  tag.textContent = `${res.context && res.context.escalated ? '🔗 上下文升级 · ' : ''}反诈助手检测：${res.risk_level === '安全' ? '安全' : res.risk_level + '风险'} · ${res.fraud_type} (${(res.confidence*100).toFixed(0)}%) · ${res.elapsed_ms}ms`;
+  wrap.appendChild(tag);
+
+  if (res.risk_level === '中' || res.risk_level === '高') {
+    const card = document.createElement('div');
+    card.className = `alert-card ${res.risk_level === '高' ? 'high' : 'mid'}`;
+    card.dataset.seq = res.seq;
+    card.innerHTML = `<div class="at">${res.risk_level === '高' ? '🚨 反诈助手高风险拦截提醒' : '⚠️ 反诈助手风险提醒'}</div>
+      识别类型：<b>${res.fraud_type}</b>（置信度 ${(res.confidence*100).toFixed(1)}%）<br>
+      ${res.rule_hits.length ? '命中规则：' + res.rule_hits.join('、') + '<br>' : ''}
+      ${contextBlockHtml(res)}
+      建议：${res.suggestion}
+      <div class="result-disclaimer">⚠ AI 辅助预警，仅作参考，不能完全替代人工判断；请以公安机关、银行等官方渠道核实为准。</div>`;
+    $('chatBody').appendChild(card);
+  }
+  if (res.risk_level === '高') showRiskModal(res);
+  scrollChat();
+}
+
+/* ---------- 用户自由输入 ---------- */
+$('sendBtn').onclick = sendUserMsg;
+$('msgInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendUserMsg(); });
+async function sendUserMsg() {
+  const inp = $('msgInput');
+  const text = inp.value.trim();
+  if (!text || !modelReady) return;
+  inp.value = '';
+  // 输入框模拟「对方发来的消息」，用于检验这句话在上下文中会不会被识别
+  if (!sessionId) newSession('manual');
+  const row = addMsg('other', text, null);
+  row.querySelector('.bubble').classList.add('detecting');
+  scrollChat();
+  const res = await detect(text, {sender: '上下文自测输入', source: 'wechat', role: 'other'});
+  row.querySelector('.bubble').classList.remove('detecting');
+  if (res) { row.dataset.seq = res.seq; handleResult(row, res); }
+}
+
+/* ---------- 来电场景 ---------- */
+function startCallScenario(sc, token) {
+  $('callScreen').classList.add('show');
+  $('callNum').textContent = sc.callNum;
+  $('callLoc').textContent = sc.callLoc;
+  $('callTag').style.display = 'none';
+  $('callWarn').className = ''; $('callWarn').style.display = 'none';
+  $('subtitleBox').style.display = 'none';
+  $('subtitleText').innerHTML = '';
+  $('callTimer').textContent = '正在呼叫…';
+  $('answerBtn').style.display = ''; $('answerLabel').parentElement.style.display = '';
+  $('answerBtn').onclick = async () => {
+    if (token !== runToken) return;
+    $('answerBtn').parentElement.style.display = 'none';
+    $('rejectLabel').textContent = '挂断并结束';
+    $('subtitleBox').style.display = 'block';
+    let sec = 0;
+    $('callTimer').textContent = '通话中 00:00';
+    callTimerInt = setInterval(() => {
+      if (paused) return;
+      sec++;
+      $('callTimer').textContent = `通话中 ${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+    }, 1000);
+
+    for (let i = 0; i < sc.script.length; i++) {
+      if (!await wait(2100, token)) return;
+      const line = document.createElement('div');
+      line.className = 'line';
+      line.textContent = sc.script[i];
+      $('subtitleText').appendChild(line);
+      const res = await detect(sc.script[i], {sender: sc.callNum, source: 'sms'});
+      if (token !== runToken) return;
+      if (res) {
+        line.dataset.seq = res.seq;
+        if (i >= 1 && res.risk_level !== '安全') $('callTag').style.display = 'inline-block';
+        if (res.risk_level === '中' || res.risk_level === '高') {
+          const w = $('callWarn');
+          w.className = res.risk_level === '高' ? 'high' : 'mid';
+          w.innerHTML = `<b>${res.risk_level === '高' ? '🚨 高风险通话！' : '⚠️ 通话存在风险'}</b>　反诈助手识别为「${res.fraud_type}」（${(res.confidence*100).toFixed(0)}%）<br>${res.suggestion}`;
+        }
+        if (res.risk_level === '高') showRiskModal(res);
+      }
+      setProg(sc.id, `${i + 1}/${sc.script.length}`, i + 1 === sc.script.length);
+    }
+    setControls(false);
+  };
+  $('rejectBtn').onclick = () => { stopCall(); $('callScreen').classList.remove('show'); setControls(false); };
+}
+function stopCall() {
+  if (callTimerInt) { clearInterval(callTimerInt); callTimerInt = null; }
+}
+
+/* ---------- 高风险弹窗 ---------- */
+function showRiskModal(res) {
+  $('riskModalBody').innerHTML = `
+    <div class="kv"><div class="k">诈骗类型</div><div><b style="color:#c01f1f">${res.fraud_type}</b></div></div>
+    ${contextBlockHtml(res)}
+    <div class="kv"><div class="k">模型置信度</div><div>${(res.confidence*100).toFixed(1)}%</div></div>
+    <div class="kv"><div class="k">命中规则</div><div>${res.rule_hits.length ? res.rule_hits.map(h => `<span class="rule-chip">${h}</span>`).join('') : '无（由模型语义判定）'}</div></div>
+    <div class="kv"><div class="k">判定依据</div><div>${res.reasons.join('<br>')}</div></div>
+    <div class="sug"><b>处置建议：</b>${res.suggestion}</div>`;
+  $('riskModal').classList.add('show');
+}
+
+/* ---------- 日志面板 ---------- */
+function addLog(res) {
+  const panel = $('logPanel');
+  const empty = $('logEmpty');
+  if (empty) empty.remove();
+  const item = document.createElement('div');
+  item.className = `log-item r-${res.risk_level}`;
+  item.dataset.seq = res.seq;
+  const time = new Date().toLocaleTimeString('zh-CN', {hour12:false});
+  const escalated = res.context && res.context.escalated;
+  item.innerHTML = `
+    <div class="lt"><span><span class="seq">#${res.seq}</span><span class="chip c-${res.risk_level}">${res.risk_level}</span>${escalated ? '<span class="chip" style="background:rgba(56,189,248,.18);color:#7dd3fc">上下文升级</span>' : ''}<b>${res.fraud_type}</b></span><span>${time}</span></div>
+    <div class="ltext">${escapeHtml(res.text)}</div>
+    <div class="ldetail">
+      置信度：${(res.confidence*100).toFixed(1)}%　耗时：${res.elapsed_ms}ms<br>
+      ${res.rule_hits.length ? '命中规则：' + res.rule_hits.join('、') + '<br>' : ''}
+      ${contextBlockHtml(res)}
+      Top3：${res.top_k.map(t => `${t.label} ${(t.prob*100).toFixed(0)}%`).join(' / ')}<br>
+      建议：${res.suggestion}
+      <div class="result-disclaimer">⚠ AI 辅助预警，仅作参考，不能完全替代人工判断。</div>
+      <div><span class="jump">↗ 定位到对应消息</span></div>
+    </div>`;
+  item.onclick = () => item.classList.toggle('open');
+  const jump = item.querySelector('.jump');
+  jump.onclick = (e) => {
+    e.stopPropagation();
+    const target = document.querySelector(`#chatBody [data-seq="${res.seq}"], #subtitleText [data-seq="${res.seq}"]`);
+    if (target) {
+      const row = target.closest('.msg-row') || target.closest('.line') || target;
+      row.scrollIntoView({ behavior:'smooth', block:'center' });
+      row.classList.remove('flash'); void row.offsetWidth;
+      row.classList.add('flash');
+    }
+  };
+  // 应用当前筛选
+  const curF = document.querySelector('.lf.on').dataset.f;
+  if (curF !== 'all' && !item.classList.contains('r-' + curF)) item.classList.add('hidden-f');
+  panel.prepend(item);
+}
+
+/* ---------- 工具 ---------- */
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+function escapeHtml(s) { return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+</script>
+</body>
+</html>

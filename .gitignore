@@ -1,0 +1,77 @@
+# ============================================================
+# 反诈助手项目 .gitignore
+# 规则：源码/文档/配置模板入库；大文件、凭据、构建产物、失败模块不入库
+# ============================================================
+
+# ---------- 依赖与虚拟环境 ----------
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------- 构建产物 ----------
+dist/
+build/
+out/
+*.tsbuildinfo
+*.map
+
+# ---------- 大文件（GitHub 单文件上限 100MB，模型权重一律不入库） ----------
+*.zip
+*.7z
+*.rar
+*.tar.gz
+*.tgz
+*.safetensors
+*.pth
+*.pth.tar
+*.pt
+*.ckpt
+*.gguf
+*.onnx
+*.bin
+*.h5
+*.pb
+*.joblib
+*.pkl
+*.npy
+*.npz
+*.mar
+
+# ---------- 日志与运行时数据 ----------
+*.log
+logs/
+media/
+uploads/
+.DS_Store
+Thumbs.db
+
+# ---------- 凭据与本地配置（只保留模板） ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+
+# ---------- NapCat / QQ 采集网关（该部分未跑通，整体不上传） ----------
+05-启动NapCat并打开登录页.bat
+**/backend/qq_gateway.toml
+**/backend/start_qq_gateway.bat
+**/app/services/qq_gateway/
+qq_gateway.log*
+
+# ---------- 备份 / 旧副本 / 工具元数据 ----------
+_build_pkg/
+_旧副本归档_20260930/
+_已删除模型备份/
+_视频模型评测/
+.workbuddy/
+NVIDIA Corporation/
+*.sha256.txt
+_zip_progress.log

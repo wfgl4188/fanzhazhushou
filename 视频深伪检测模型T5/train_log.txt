@@ -1,0 +1,17 @@
+[T5 训练日志]
+device: cuda (NVIDIA GeForce RTX 5060 Laptop, CUDA 12.8)
+torch 2.11.0+cu128, timm efficientnet_b0, 224x224, pretrained
+dataset: train=419 val=52 test=53
+
+epoch 1 | train_loss 0.2424 | val_acc 1.0000 | val_auc 1.0000 | lr 0.000997
+epoch 2 | train_loss 0.1420 | val_acc 1.0000 | val_auc 1.0000 | lr 0.000989
+epoch 3 | train_loss 0.2531 | val_acc 0.9808 | val_auc 0.9904 | lr 0.000976
+epoch 4 | train_loss 0.2141 | val_acc 1.0000 | val_auc 1.0000 | lr 0.000957
+epoch 5 | train_loss 0.0005 | val_acc 1.0000 | val_auc 1.0000 | lr 0.000933
+epoch 6 | train_loss 0.0008 | val_acc 1.0000 | val_auc 1.0000 | lr 0.000905
+epoch 7 | train_loss 0.0141 | val_acc 1.0000 | val_auc 1.0000 | lr 0.000872
+epoch 8 | train_loss 0.1327 | val_acc 1.0000 | val_auc 1.0000 | lr 0.000835
+epoch 9 | train_loss 0.0001 | val_acc 1.0000 | val_auc 1.0000 | lr 0.000794
+
+结论: epoch 9 早停, val/test acc=1.0000, auc=1.0000
+（内容由AI生成，仅供参考）

@@ -1,0 +1,16 @@
+# 图片篡改检测模型 T3 —— 运行依赖
+# 建议使用独立 venv 安装（如 C:\localai\.venv），避免污染项目后端依赖
+# 推理端需要：
+torch>=2.0
+torchvision>=0.15
+timm>=0.9
+opencv-python>=4.6
+numpy
+Pillow
+yacs
+matplotlib
+scikit-learn
+# OCR（可选，缺失时自动降级为纯 TruFor 判定）：
+# 注意：PaddleOCR 必须使用 2.x legacy API（.ocr(cls=True)），请固定版本组合：
+paddlepaddle==2.6.2
+paddleocr==2.9.1

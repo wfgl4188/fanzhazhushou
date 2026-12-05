@@ -1,0 +1,16 @@
+# 语音深伪检测后端依赖清单
+# 安装：pip install -r requirements.txt
+
+# torch 建议装 CPU 版（模型仅 0.88M 参数，CPU 推理足够，部署成本低）：
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.0.0
+
+# 音频处理
+librosa>=0.10.0
+numpy>=1.24.0
+soundfile>=0.12.0
+
+# Web 服务
+fastapi>=0.100.0
+uvicorn[standard]>=0.20.0
+python-multipart>=0.0.5

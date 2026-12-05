@@ -1,0 +1,7 @@
+.claude/
+.git_backup_反诈助手/
+**/node_modules/
+**/dist/
+**/unpackage/
+**/logs/
+**/.env

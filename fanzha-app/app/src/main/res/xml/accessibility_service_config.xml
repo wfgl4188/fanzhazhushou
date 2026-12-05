@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeNotificationStateChanged|typeWindowContentChanged|typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault|flagReportViewIds|flagIncludeNotImportantViews|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/accessibility_desc"
+    android:notificationTimeout="200" />
+
+<!--
+  注意：这里【故意不设置】android:packageNames。
+  实测（Android 15 / MuMu 模拟器）：一旦声明 packageNames，系统将不再向本服务
+  投递 TYPE_NOTIFICATION_STATE_CHANGED 事件，导致微信消息通知收不到
+  （窗口事件 type=32/2048 照常收到，唯独缺通知事件 type=64）。
+  改为接收全部包名事件，在代码里按包名过滤：
+  见 WeChatAccessibilityService.handleNotification()，
+  该过滤同时挡住 APP 自身的高危预警通知，避免自循环采集。
+-->

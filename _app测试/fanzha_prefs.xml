@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <boolean name="master_enabled" value="true" />
+    <boolean name="sms_enabled" value="true" />
+    <boolean name="wechat_enabled" value="true" />
+    <boolean name="alert_enabled" value="true" />
+    <boolean name="consented" value="true" />
+    <boolean name="onboarded" value="true" />
+    <string name="server_url">http://10.0.2.2:8001</string>
+    <string name="token"></string>
+</map>

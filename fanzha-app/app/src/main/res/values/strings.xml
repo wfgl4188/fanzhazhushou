@@ -1,0 +1,44 @@
+<resources>
+    <string name="app_name">反诈守护</string>
+    <string name="accessibility_label">反诈守护微信消息监听</string>
+    <string name="accessibility_desc">用于在您主动开启开关后，读取新收到的微信消息文本，上传至反诈后端进行诈骗风险识别，并在识别为高危时向您预警。本应用仅处理文本且可随时一键关闭。</string>
+
+    <string name="tab_home">首页</string>
+    <string name="tab_records">预警记录</string>
+    <string name="tab_settings">设置</string>
+
+    <string name="master_switch_title">监听总开关</string>
+    <string name="master_switch_desc">关闭后停止读取短信与微信消息，并自动停用无障碍服务</string>
+    <string name="sms_switch_title">短信监听</string>
+    <string name="wechat_switch_title">微信消息监听</string>
+    <string name="alert_switch_title">高危提醒</string>
+    <string name="alert_switch_desc">识别为高危时弹通知/悬浮窗提醒</string>
+
+    <string name="server_url_label">后端地址</string>
+    <string name="server_url_hint">http://192.168.x.x:8001</string>
+    <string name="token_label">访问令牌</string>
+
+    <string name="btn_save">保存</string>
+    <string name="btn_grant_sms">授权读取短信</string>
+    <string name="btn_grant_notify">开启通知权限</string>
+    <string name="btn_open_accessibility">开启无障碍服务</string>
+    <string name="btn_open_overlay">开启悬浮窗权限</string>
+
+    <string name="status_service_running">监听中</string>
+    <string name="status_service_stopped">已停止</string>
+
+    <string name="record_empty">暂无高危预警记录</string>
+    <string name="risk_high">高危</string>
+    <string name="risk_medium">中危</string>
+    <string name="risk_low">低危</string>
+
+    <string name="notification_channel_alert">高危预警</string>
+    <string name="notification_alert_title">反诈高危预警</string>
+    <string name="notification_listening_title">反诈守护正在监听</string>
+    <string name="notification_listening_text">已开启短信与微信消息反诈识别</string>
+    <string name="notification_unknown_sender">未知来源</string>
+    <string name="consent_dialog_title">功能用途与隐私说明</string>
+    <string name="consent_dialog_message">本应用将读取您新收到的短信与微信消息文本，上传至反诈助手后端识别诈骗风险，并在高危时预警。数据仅用于反诈识别，可随时一键关闭。是否同意开启？</string>
+    <string name="consent_agree">同意并开启</string>
+    <string name="consent_refuse">暂不开启</string>
+</resources>
